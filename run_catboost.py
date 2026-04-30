@@ -1,5 +1,7 @@
 import pandas as pd
 import time
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
 
 from preprocessing.preprocessing import (
     drop_missing_target,
@@ -46,20 +48,42 @@ print("\n[4/8] Selecting features...")
 
 categorical_cols = [
     "genre_cat",
-    "country",
-    "language",
-    "duration_cat"
+    "country_cat",
+    "language_cat",
+    "duration_cat",
+    "director_cat",
+    "secondary_director_cat",
+    "writer_cat",
+    "production_company_cat",
+    "actor_1_cat",
+    "actor_2_cat",
+    "actor_3_cat",
+    "actor_4_cat",
+    "actor_5_cat"
 ]
 
-numerical_cols = ["year"]
+numerical_cols = [
+    #"year",
+    "top_actor_count",
+    "genre_count",
+    #"budget_num",
+    #"usa_income",
+    #"#world_income",
+    "actor_popularity_mean",
+    "actor_popularity_max",
+    "actor_popularity_count",
+    #"has_budget"
+    "actor_count"
+]
 
 print(f"    Categorical features: {categorical_cols}")
 print(f"    Numerical features: {numerical_cols}")
 
 
+
 X = train_df[categorical_cols + numerical_cols]
 y = train_df[TARGET]
-
+print(X.select_dtypes(include="object").columns)
 X_test = test_df[categorical_cols + numerical_cols]
 
 
@@ -85,6 +109,29 @@ training_time = end_time - start_time
 
 print("    Model training finished.")
 print(f"    Training time (CatBoost): {training_time:.4f} seconds")
+
+# === CONFUSION MATRIX ===
+print("\nGenerating confusion matrix...")
+
+y_pred = model.predict(X)
+
+cm = confusion_matrix(
+    y,
+    y_pred,
+    labels=["unpopular", "popular"]
+)
+
+print("\nConfusion Matrix:")
+print(cm)
+
+print("\nFormatted confusion matrix:")
+print("                Predicted")
+print("               unpop   pop")
+print(f"Actual unpop   {cm[0][0]}   {cm[0][1]}")
+print(f"Actual pop     {cm[1][0]}   {cm[1][1]}")
+
+train_accuracy = accuracy_score(y, y_pred)
+print("\nTraining accuracy:", round(train_accuracy, 4))
 
 
 # 7. Ewaluacja

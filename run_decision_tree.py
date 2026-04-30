@@ -1,6 +1,9 @@
 import pandas as pd
 import time
 
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
+
 from preprocessing.preprocessing import (
     drop_missing_target,
     preprocess_common
@@ -40,17 +43,54 @@ print("    Preprocessing completed.")
 print("\n[4/8] Selecting features...")
 categorical_cols = [
     "genre_cat",
-    "country",
-    "language",
-    "duration_cat"
+    "country_cat",
+    "language_cat",
+    "duration_cat",
+    "director_cat",
+    "secondary_director_cat",
+    "writer_cat",
+    "production_company_cat",
+    "actor_1_cat",
+    "actor_2_cat",
+    "actor_3_cat",
+    "actor_4_cat",
+    "actor_5_cat"
 ]
-numerical_cols = ["year"]
+
+numerical_cols = [
+    #"year", 
+    "top_actor_count", 
+    "genre_count",
+    "budget_num",
+    #"usa_income",
+    #"world_income",
+    "actor_popularity_mean",
+    "actor_popularity_max",
+    "actor_popularity_count",
+    #"has_budget",
+    "actor_count"
+    ]
+
+actor_cols = [
+    c for c in train_df.columns
+    if c.startswith("actor_")
+    and train_df[c].dtype in ["int64", "float64"]
+    and c not in [
+        "actor_popularity_mean",
+        "actor_popularity_max",
+        "actor_popularity_count",
+        "actor_count"
+    ]
+]
+numerical_cols += actor_cols
+
 
 print(f"    Categorical features: {categorical_cols}")
 print(f"    Numerical features: {numerical_cols}")
 
 X = train_df[categorical_cols + numerical_cols]
 y = train_df[TARGET]
+
 X_test = test_df[categorical_cols + numerical_cols]
 
 # 5. Budowa modelu
@@ -65,16 +105,38 @@ print("    Model pipeline created.")
 print("\n[6/8] Training model...")
 
 start_time = time.perf_counter()
+
 model.fit(X, y)
+
 end_time = time.perf_counter()
 
 training_time = end_time - start_time
 print(f"    Model training finished.")
 print(f"    Training time (Decision Tree): {training_time:.4f} seconds")
 
+tree = model.named_steps["classifier"]
+
+print("\nTree statistics:")
+print("Depth:", tree.get_depth())
+print("Number of leaves:", tree.get_n_leaves())
+
+# === MACIERZ POMYŁEK ===
+print("\n    Generating confusion matrix...")
+
+y_pred = model.predict(X)
+
+cm = confusion_matrix(y, y_pred)
+print("\nConfusion Matrix:")
+print(cm)
+
+train_accuracy = accuracy_score(y, y_pred)
+
+print("\nTraining accuracy:", round(train_accuracy, 4))
+
 # 7. Ewaluacja
 print("\n[7/8] Evaluating model using cross-validation...")
 results = evaluate_model(model, X, y, cv=5)
+
 
 print("    Cross-validation results:")
 for metric, value in results.items():

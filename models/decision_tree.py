@@ -19,7 +19,10 @@ def build_decision_tree_model(categorical_cols, numerical_cols):
 
     classifier = DecisionTreeClassifier(
         criterion="entropy",       # Information Gain
-        min_samples_leaf=50,
+        min_samples_leaf=100,
+        #min_samples_split=200,
+        max_depth=12,
+        #class_weight="balanced",
         random_state=42
     )
 

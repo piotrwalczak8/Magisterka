@@ -1,6 +1,8 @@
 import pandas as pd
 import time
 
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
 
 from preprocessing.preprocessing import (
     drop_missing_target,
@@ -38,17 +40,44 @@ print(f"    Train shape after cleaning target: {train_df.shape}")
 # 3. Preprocessing wspólny
 print("\n[3/8] Applying common preprocessing...")
 train_df, test_df = preprocess_common(train_df, test_df)
+# fill NaN dla actor popularity
+for col in [
+    "actor_popularity_mean",
+    "actor_popularity_max",
+    "actor_popularity_count"
+]:
+    median = train_df[col].median()
+    train_df[col] = train_df[col].fillna(median)
+    test_df[col] = test_df[col].fillna(median)
+
 print("    Preprocessing completed.")
 
 # 4. Wybór cech
 print("\n[4/8] Selecting features...")
 categorical_cols = [
     "genre_cat",
-    "country",
-    "language",
-    "duration_cat"
+    "country_cat",
+    "language_cat",
+    "duration_cat",
+    "director_cat",
+    "secondary_director_cat",
+    "writer_cat",
+    "production_company_cat"
 ]
-numerical_cols = ["year"]
+
+numerical_cols = [
+    #"year",
+    "top_actor_count",
+    "genre_count",
+    "budget_num",
+    #"usa_income",
+    #"world_income",
+    "actor_popularity_mean",
+    "actor_popularity_max",
+    "actor_popularity_count",
+    #"has_budget",
+    #"actor_count"
+]
 
 print(f"    Categorical features: {categorical_cols}")
 print(f"    Numerical features: {numerical_cols}")
@@ -74,6 +103,29 @@ end_time = time.perf_counter()
 train_time = end_time - start_time
 print(f"Training time: {train_time:.2f} seconds")
 print("    Model training finished.")
+
+# === CONFUSION MATRIX ===
+print("\nGenerating confusion matrix...")
+
+y_pred = model.predict(X)
+
+cm = confusion_matrix(
+    y,
+    y_pred,
+    labels=["unpopular", "popular"]
+)
+
+print("\nConfusion Matrix:")
+print(cm)
+
+print("\nFormatted confusion matrix:")
+print("                Predicted")
+print("               unpop   pop")
+print(f"Actual unpop   {cm[0][0]}   {cm[0][1]}")
+print(f"Actual pop     {cm[1][0]}   {cm[1][1]}")
+
+train_accuracy = accuracy_score(y, y_pred)
+print("\nTraining accuracy:", round(train_accuracy, 4))
 
 # 7. Ewaluacja
 print("\n[7/8] Evaluating model using cross-validation...")

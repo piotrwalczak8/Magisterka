@@ -1,0 +1,11 @@
+feature,record_cardinality,atomic_cardinality
+actors,65760,350606
+writer,53024,51914
+director,29373,29602
+production_company,26594,26652
+budget,3852,3852
+language,3610,250
+duration,249,249
+country,4044,184
+year,112,112
+genre,1161,25

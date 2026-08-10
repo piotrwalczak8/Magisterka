@@ -1,3 +1,50 @@
+# ============================================================
+# FEATURE ENGINEERING OPARTY NA OBSADZIE FILMU
+# ============================================================
+#
+# Kod generuje nowe cechy opisujące skład aktorski filmu.
+#
+# Działanie:
+#
+# 1. Na podstawie zbioru treningowego wybierani są
+#    najczęściej występujący aktorzy (TOP-N).
+#
+# 2. Dla każdego topowego aktora tworzona jest osobna
+#    cecha binarna (one-hot encoding):
+#
+#       actor_Tom_Hanks
+#       actor_Brad_Pitt
+#       actor_Leonardo_DiCaprio
+#
+#    Wartość:
+#       1 -> aktor występuje w filmie
+#       0 -> aktor nie występuje
+#
+# 3. Tworzona jest cecha:
+#
+#       top_actor_count
+#
+#    określająca ilu aktorów z grupy TOP-N
+#    występuje w danym filmie.
+#
+# 4. Tworzona jest również cecha:
+#
+#       actor_count
+#
+#    określająca całkowitą liczbę aktorów w obsadzie.
+#
+# Dzięki temu model może analizować:
+# - wpływ konkretnych znanych aktorów,
+# - siłę obsady filmu,
+# - zależność między popularnością obsady
+#   a popularnością filmu.
+#
+# Lista TOP aktorów budowana jest wyłącznie na train_df,
+# aby uniknąć data leakage.
+# ============================================================
+
+
+
 import pandas as pd
 
 

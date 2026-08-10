@@ -9,6 +9,10 @@ from preprocessing.preprocessing import (
     preprocess_common
 )
 
+from preprocessing.feature_selection import (
+    get_full_feature_set
+)
+
 from models.neural_network import build_neural_network_model
 from evaluation.metrics import evaluate_model
 
@@ -32,28 +36,7 @@ train_df = drop_missing_target(train_df, TARGET)
 train_df, test_df = preprocess_common(train_df, test_df)
 
 # 4. Features
-categorical_cols = [
-    "genre_cat",
-    "country_cat",
-    "language_cat",
-    "duration_cat",
-    "director_cat",
-    "secondary_director_cat",
-    "writer_cat",
-    "production_company_cat"
-]
-
-numerical_cols = [
-    #"year",
-    "top_actor_count",
-    "genre_count",
-    "budget_num",
-    #"usa_income",
-    #"world_income",
-    "actor_popularity_mean",
-    "actor_popularity_max",
-    "actor_popularity_count"
-]
+categorical_cols, numerical_cols = get_full_feature_set(train_df)
 
 X = train_df[categorical_cols + numerical_cols]
 

@@ -1,0 +1,101 @@
+feature,value,count
+actors,Brahmanandam,243
+actors,Anupam Kher,166
+actors,Eric Roberts,152
+actors,Nassar,147
+actors,Prakash Raj,144
+actors,Tanikella Bharani,143
+actors,Amitabh Bachchan,142
+actors,Gérard Depardieu,133
+actors,Mohanlal,131
+actors,Mammootty,121
+writer,Kuang Ni,78
+writer,Jing Wong,77
+writer,William Shakespeare,69
+writer,Jesús Franco,64
+writer,Javed Akhtar,53
+writer,Rafael Azcona,53
+writer,Leonardo Benvenuti,51
+writer,Sachin Bhowmick,51
+writer,Ernesto Gastaldi,49
+writer,Astrid Lindgren,46
+director,Michael Curtiz,73
+director,Jesús Franco,67
+director,William Beaudine,63
+director,Richard Thorpe,60
+director,Lloyd Bacon,58
+director,John Ford,56
+director,Raoul Walsh,56
+director,Gordon Douglas,55
+director,Lesley Selander,54
+director,Alfred E. Green,52
+production_company,Metro-Goldwyn-Mayer (MGM),982
+production_company,Warner Bros.,906
+production_company,Paramount Pictures,699
+production_company,Columbia Pictures,698
+production_company,Twentieth Century Fox,650
+production_company,Universal Pictures,553
+production_company,RKO Radio Pictures,417
+production_company,Universal International Pictures (UI),216
+production_company,Mosfilm,213
+production_company,Canal+,179
+budget,$ 1000000,593
+budget,$ 2000000,441
+budget,$ 3000000,388
+budget,$ 5000000,385
+budget,$ 10000000,319
+budget,$ 500000,319
+budget,$ 1500000,271
+budget,$ 4000000,258
+budget,$ 20000000,254
+budget,$ 15000000,242
+language,English,36366
+language,French,6250
+language,Spanish,4324
+language,Italian,3551
+language,German,3417
+language,Japanese,2960
+language,Hindi,2290
+language,Russian,2165
+language,Mandarin,1503
+language,Turkish,1234
+duration,90,3950
+duration,95,2422
+duration,100,2348
+duration,93,1870
+duration,92,1839
+duration,85,1760
+duration,88,1703
+duration,94,1698
+duration,96,1664
+duration,91,1657
+country,USA,26263
+country,France,6394
+country,UK,5707
+country,India,4935
+country,Italy,3876
+country,Japan,2822
+country,Germany,2796
+country,Canada,2759
+country,Spain,2057
+country,Hong Kong,1443
+year,2017,2563
+year,2018,2499
+year,2016,2392
+year,2015,2290
+year,2014,2239
+year,2019,2202
+year,2013,2154
+year,2012,1946
+year,2011,1844
+year,2010,1797
+genre,Drama,36084
+genre,Comedy,22511
+genre,Romance,10889
+genre,Action,9904
+genre,Thriller,8791
+genre,Crime,8358
+genre,Horror,7311
+genre,Adventure,5774
+genre,Mystery,3993
+genre,Family,3030

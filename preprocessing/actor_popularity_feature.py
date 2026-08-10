@@ -1,3 +1,48 @@
+# ============================================================
+# FEATURE ENGINEERING OPARTY NA POPULARNOŚCI AKTORÓW
+# ============================================================
+#
+# Kod oblicza statystyki popularności aktorów na podstawie
+# danych treningowych, a następnie generuje nowe cechy
+# opisujące siłę obsady filmu.
+#
+# Działanie:
+#
+# 1. Kolumna "actors" zostaje rozbita tak,
+#    aby każdy aktor posiadał osobny wiersz.
+#
+# 2. Dla każdego aktora liczona jest popularność:
+#
+#    actor_popularity =
+#       liczba popularnych filmów /
+#       liczba wszystkich filmów
+#
+# 3. Analiza uwzględnia:
+#    - tylko filmy z ostatnich lat,
+#    - tylko aktorów posiadających minimalną liczbę filmów.
+#
+# 4. Następnie dla każdego filmu wyliczane są nowe cechy:
+#
+#    actor_popularity_mean
+#       -> średnia popularność aktorów w obsadzie
+#
+#    actor_popularity_max
+#       -> popularność najbardziej znanego aktora
+#
+#    actor_popularity_count
+#       -> liczba aktorów posiadających historię popularności
+#
+# Dzięki temu model może analizować:
+# - jakość obsady,
+# - obecność znanych aktorów,
+# - wpływ popularności aktorów na sukces filmu.
+#
+# Feature engineering wykonywany jest wyłącznie na train_df,
+# aby uniknąć data leakage.
+# ============================================================
+
+
+
 import pandas as pd
 
 

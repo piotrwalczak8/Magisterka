@@ -8,6 +8,10 @@ from preprocessing.preprocessing import (
     preprocess_common
 )
 
+from preprocessing.feature_selection import (
+    get_full_feature_set
+)
+
 from models.catboost import build_catboost_model
 from evaluation.metrics import evaluate_model
 
@@ -46,35 +50,7 @@ print("    Preprocessing completed.")
 # 4. Wybór cech
 print("\n[4/8] Selecting features...")
 
-categorical_cols = [
-    "genre_cat",
-    "country_cat",
-    "language_cat",
-    "duration_cat",
-    "director_cat",
-    "secondary_director_cat",
-    "writer_cat",
-    "production_company_cat",
-    "actor_1_cat",
-    "actor_2_cat",
-    "actor_3_cat",
-    "actor_4_cat",
-    "actor_5_cat"
-]
-
-numerical_cols = [
-    #"year",
-    "top_actor_count",
-    "genre_count",
-    #"budget_num",
-    #"usa_income",
-    #"#world_income",
-    "actor_popularity_mean",
-    "actor_popularity_max",
-    "actor_popularity_count",
-    #"has_budget"
-    "actor_count"
-]
+categorical_cols, numerical_cols = get_full_feature_set(train_df)
 
 print(f"    Categorical features: {categorical_cols}")
 print(f"    Numerical features: {numerical_cols}")

@@ -1,3 +1,36 @@
+# ============================================================
+# FEATURE ENGINEERING AKTORÓW NA PODSTAWIE POZYCJI W OBSADZIE
+# ============================================================
+#
+# Kod tworzy nowe cechy kategoryczne opisujące kolejnych
+# aktorów występujących w filmie.
+#
+# Z kolumny:
+#   "actors"
+#
+# np.:
+#   "Tom Hanks, Brad Pitt, Leonardo DiCaprio"
+#
+# generowane są nowe kolumny:
+#
+#   actor_1_cat -> Tom Hanks
+#   actor_2_cat -> Brad Pitt
+#   actor_3_cat -> Leonardo DiCaprio
+#
+# Dzięki temu model może analizować wpływ konkretnych aktorów
+# oraz pozycji w obsadzie na popularność filmu.
+#
+# Jeśli film ma mniej aktorów niż oczekiwana liczba pozycji:
+#   -> zwracane jest "none"
+#
+# Jeśli brak danych:
+#   -> zwracane jest "unknown"
+#
+# Cechy te są następnie wykorzystywane jako cechy kategoryczne
+# przez klasyfikatory ML.
+# ============================================================
+
+
 import pandas as pd
 
 

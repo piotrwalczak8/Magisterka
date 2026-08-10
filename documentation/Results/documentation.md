@@ -23,3 +23,6 @@ Cechy użyte w modelach:
 - actor_popularity_count – liczba aktorów, dla których można było obliczyć wskaźnik popularności.
 - actor_count – całkowita liczba aktorów występujących w filmie.
 
+**Plan analizy klasyfikatorów - selekcja cech**
+- WSPÓLNY FEATURE SET - jeden zestaw cech podłączam do każdego klasyfikatora i patrzę co wychodzi (dla cn2 zrobić semantycznie dopasowany feature set)
+- MODEL-SPECIFIC OPTIMIZATION - pokazać jak zmiana selekcji i rodzaju cech wpływa na wynik

@@ -8,22 +8,25 @@ def get_categorical_features():
         "secondary_director_cat",
         "writer_cat",
         "production_company_cat",
-        # "actor_1_cat",
-        # "actor_2_cat",
-        # "actor_3_cat",
-        # "actor_4_cat",
-        # "actor_5_cat"
+        "actor_1_cat",
+        "actor_2_cat",
+        "actor_3_cat",
+        "actor_4_cat",
+        "actor_5_cat"
     ]
 
 def get_numerical_features():
     return [
-        # "top_actor_count",
-        # "genre_count",
-        "budget_num",
-        # "actor_popularity_mean",
-        # "actor_popularity_max",
-        # "actor_popularity_count",
-        # "actor_count"
+        "top_actor_count",
+        "genre_count",
+        #"budget_num",
+        "actor_1_popular_10y_3",
+        "actor_2_popular_10y_3",
+        "actor_3_popular_10y_3",
+        "actor_4_popular_10y_3",
+        "actor_5_popular_10y_3",
+        "popular_actor_10y_3_count",
+        "actor_count"
     ]
 
 def get_actor_numerical_columns(df):

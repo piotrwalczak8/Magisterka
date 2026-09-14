@@ -2,11 +2,21 @@ import pandas as pd
 import re
 
 from preprocessing.actor_popularity_feature import (
-    compute_actor_popularity,
-    add_actor_popularity_features
+    add_historical_actor_popularity_features
 )
 
-from preprocessing.actor_features import add_actor_block
+from preprocessing.actor_features import (
+    get_top_actors,
+    top_actor_count,
+    actor_count
+)
+
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score
+)
 
 from preprocessing.actor_position_features import add_actor_position_features
 
@@ -99,87 +109,136 @@ def parse_money(x):
 
     return int("".join(numbers))
 
-############################################################################
 
-# Preprocessing wspólny
-def preprocess_common(train_df, test_df):
 
+def preprocess_deterministic(df):
+    df = df.copy()
+
+    # Kategorie podstawowych cech tekstowych
     for col in ["genre", "director", "writer", "country", "language"]:
-        train_df[f"{col}_cat"] = train_df[col].apply(first_value)
-        test_df[f"{col}_cat"] = test_df[col].apply(first_value)
+        df[f"{col}_cat"] = df[col].apply(first_value)
 
-    #second director
-    train_df["secondary_director_cat"] = train_df["director"].apply(second_value)
-    test_df["secondary_director_cat"] = test_df["director"].apply(second_value)
+    # Drugi reżyser
+    df["secondary_director_cat"] = df["director"].apply(second_value)
 
-    # duration
-    train_df["duration_cat"] = train_df["duration"].apply(duration_category_5)
-    test_df["duration_cat"] = test_df["duration"].apply(duration_category_5)
+    # Długość filmu
+    df["duration_cat"] = df["duration"].apply(duration_category_5)
 
-    # year
-    train_df["year"] = pd.to_numeric(train_df["year"], errors="coerce")
-    test_df["year"] = pd.to_numeric(test_df["year"], errors="coerce")
+    # Rok
+    df["year"] = pd.to_numeric(df["year"], errors="coerce")
 
+    # Liczba gatunków
+    df["genre_count"] = df["genre"].apply(genre_count)
+
+    # Production company
+    df["production_company_cat"] = (
+        df["production_company"]
+        .fillna("unknown")
+        .astype(str)
+        .str.strip()
+    )
+
+    # Dane finansowe
+    df["usa_income"] = df["usa_gross_income"].apply(parse_money)
+    df["world_income"] = df["worlwide_gross_income"].apply(parse_money)
+    df["budget_num"] = df["budget"].apply(parse_money)
+
+    # Informacja o obecności budżetu
+    df["has_budget"] = df["budget"].notna().astype(int)
+
+    # Pozycje aktorów
+    df, _ = add_actor_position_features(
+        df,
+        df.copy(),
+        n_actors=5
+    )
+
+    return df
+
+
+
+
+
+def fit_preprocessor(train_df):
+    train_df = preprocess_deterministic(train_df)
+
+    # Mediana roku uczona WYŁĄCZNIE na train foldzie
     year_median = train_df["year"].median()
-    train_df["year"] = train_df["year"].fillna(year_median)
-    test_df["year"] = test_df["year"].fillna(year_median)
 
-    train_df["year_cat"] = train_df["year"].apply(year_bucket)
-    test_df["year_cat"] = test_df["year"].apply(year_bucket)
+    # Kategorie ograniczane do TOP 50
+    category_limits = {}
 
-    # liczba gatunków
-    train_df["genre_count"] = train_df["genre"].apply(genre_count)
-    test_df["genre_count"] = test_df["genre"].apply(genre_count)
-
-    # production company
-    train_df["production_company_cat"] = (
-        train_df["production_company"]
-        .fillna("unknown")
-        .astype(str)
-        .str.strip()
-    )
-
-    test_df["production_company_cat"] = (
-        test_df["production_company"]
-        .fillna("unknown")
-        .astype(str)
-        .str.strip()
-    )
-
-    train_df, test_df = add_actor_position_features(train_df, test_df, n_actors=5)
-
-
-    # ograniczenie rzadkich kategorii
     for col in [
         "director_cat",
-        "secondary_director_cat", 
-        "writer_cat", 
-        "production_company_cat", 
-        "actor_1_cat", 
-        "actor_2_cat", 
-        "actor_3_cat", 
-        "actor_4_cat", 
-        "actor_5_cat" ]:
-        limit_categories(train_df, test_df, col, top_n=50)
+        "secondary_director_cat",
+        "writer_cat",
+        "production_company_cat",
+        "actor_1_cat",
+        "actor_2_cat",
+        "actor_3_cat",
+        "actor_4_cat",
+        "actor_5_cat",
+    ]:
+        category_limits[col] = (
+            train_df[col]
+            .value_counts()
+            .nlargest(50)
+            .index
+            .tolist()
+        )
 
-    train_df["usa_income"] = train_df["usa_gross_income"].apply(parse_money)
-    test_df["usa_income"] = test_df["usa_gross_income"].apply(parse_money)
+    # TOP 50 aktorów ustalane wyłącznie na train foldzie
+    top_actors = get_top_actors(
+        train_df,
+        top_n=50
+    )
 
-    train_df["world_income"] = train_df["worlwide_gross_income"].apply(parse_money)
-    test_df["world_income"] = test_df["worlwide_gross_income"].apply(parse_money)
-
-    train_df["budget_num"] = train_df["budget"].apply(parse_money)
-    test_df["budget_num"] = test_df["budget"].apply(parse_money)
-
-
-    actor_popularity = compute_actor_popularity(train_df)
-    train_df = add_actor_popularity_features(train_df, actor_popularity)
-    test_df = add_actor_popularity_features(test_df, actor_popularity)
-
-    train_df["has_budget"] = train_df["budget"].notna().astype(int)
-    test_df["has_budget"] = test_df["budget"].notna().astype(int)
-
-    train_df, test_df = add_actor_block(train_df, test_df)
+    return {
+        "year_median": year_median,
+        "category_limits": category_limits,
+        "top_actors": top_actors
+    }
 
 
-    return train_df, test_df
+
+
+def transform_preprocessor(df, params, history_df):
+    df = preprocess_deterministic(df)
+
+    # Uzupełnienie brakującego roku
+    df["year"] = df["year"].fillna(
+        params["year_median"]
+    )
+
+    # Tworzenie year_cat
+    df["year_cat"] = df["year"].apply(year_bucket)
+
+    # Ograniczenie rzadkich kategorii
+    for col, top_values in params["category_limits"].items():
+        df[col] = df[col].where(
+            df[col].isin(top_values),
+            "other"
+        )
+
+    # Historyczna popularność aktorów
+    df = add_historical_actor_popularity_features(
+        df=df,
+        history_df=history_df,
+        years_window=10,
+        min_popular_movies=3
+    )
+
+        # Liczba aktorów z TOP 50
+    df["top_actor_count"] = df["actors"].apply(
+        lambda x: top_actor_count(
+            x,
+            params["top_actors"]
+        )
+    )
+
+    # Łączna liczba aktorów
+    df["actor_count"] = df["actors"].apply(
+        actor_count
+    )
+
+    return df

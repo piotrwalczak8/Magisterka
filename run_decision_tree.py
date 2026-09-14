@@ -1,12 +1,18 @@
 import pandas as pd
 import time
 
-from sklearn.metrics import confusion_matrix
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix
+)
 
 from preprocessing.preprocessing import (
     drop_missing_target,
-    preprocess_common
+    fit_preprocessor,
+    transform_preprocessor
 )
 
 from preprocessing.feature_selection import (
@@ -14,7 +20,7 @@ from preprocessing.feature_selection import (
 )
 
 from models.decision_tree import build_decision_tree_model
-from evaluation.metrics import evaluate_model
+from evaluation.cross_validation import get_cv
 
 # Konfiguracja
 TRAIN_PATH = "data/train.csv"
@@ -34,73 +40,288 @@ print("\n[2/7] Removing records with missing target...")
 train_df = drop_missing_target(train_df, TARGET)
 print(f"    Train shape after cleaning target: {train_df.shape}")
 
-# 3. Preprocessing danych
-print("\n[3/7] Applying common preprocessing...")
-train_df, _ = preprocess_common(train_df, train_df)
-print("    Preprocessing completed.")
+# 3. Cross-validation
+print("\n[3/6] Preparing cross-validation...")
 
-# 4. Wybór cech
-print("\n[4/7] Selecting features...")
-
-categorical_cols, numerical_cols = get_full_feature_set(train_df)
-
-print(f"    Categorical features: {categorical_cols}")
-print(f"    Numerical features: {numerical_cols}")
-
-X = train_df[categorical_cols + numerical_cols]
 y = train_df[TARGET]
 
-# 5. Budowa modelu
-print("\n[5/7] Building Decision Tree model...")
-model = build_decision_tree_model(
-    categorical_cols,
-    numerical_cols
+cv = get_cv()
+
+print("    CV: 5-fold StratifiedKFold")
+print("    Random state: 42")
+
+
+# 4. Cross-validation loop
+print("\n[4/6] Running cross-validation...")
+
+fold_results = []
+
+oof_predictions = pd.Series(
+    index=train_df.index,
+    dtype="object"
 )
 
-print("    Model pipeline created.")
+for fold, (train_idx, val_idx) in enumerate(
+    cv.split(train_df, y),
+    start=1
+):
 
-# 6. Trenowanie
-print("\n[6/7] Training model...")
+    print(f"\n--- Fold {fold}/5 ---")
 
-start_time = time.perf_counter()
+    fold_start = time.perf_counter()
 
-model.fit(X, y)
+    # --------------------------------------------------------
+    # Raw train / validation split
+    # --------------------------------------------------------
 
-end_time = time.perf_counter()
+    train_fold = train_df.iloc[train_idx].copy()
+    val_fold = train_df.iloc[val_idx].copy()
 
-training_time = end_time - start_time
+    print(f"    Train size: {len(train_fold)}")
+    print(f"    Validation size: {len(val_fold)}")
 
-print(f"    Model training finished.")
-print(f"    Training time (Decision Tree): {training_time:.4f} seconds")
+    # --------------------------------------------------------
+    # Fit preprocessing ONLY on train fold
+    # --------------------------------------------------------
 
-tree = model.named_steps["classifier"]
+    params = fit_preprocessor(train_fold)
 
-print("\nTree statistics:")
-print("Depth:", tree.get_depth())
-print("Number of leaves:", tree.get_n_leaves())
+    # --------------------------------------------------------
+    # Transform train and validation
+    #
+    # IMPORTANT:
+    # history_df is ALWAYS train_fold.
+    # --------------------------------------------------------
 
-# === MACIERZ POMYŁEK ===
-print("\n    Generating confusion matrix...")
+    train_processed = transform_preprocessor(
+        train_fold,
+        params,
+        history_df=train_fold
+    )
 
-y_pred = model.predict(X)
+    val_processed = transform_preprocessor(
+        val_fold,
+        params,
+        history_df=train_fold
+    )
 
-cm = confusion_matrix(y, y_pred)
+    # --------------------------------------------------------
+    # Feature selection
+    # --------------------------------------------------------
 
-print("\nConfusion Matrix:")
-print(cm)
+    categorical_cols, numerical_cols = get_full_feature_set(
+        train_processed
+    )
 
-train_accuracy = accuracy_score(y, y_pred)
+    feature_cols = categorical_cols + numerical_cols
 
-print("\nTraining accuracy:", round(train_accuracy, 4))
+    X_train = train_processed[feature_cols]
+    y_train = train_processed[TARGET]
 
-# 7. Ewaluacja
-print("\n[7/7] Evaluating model using cross-validation...")
+    X_val = val_processed[feature_cols]
+    y_val = val_processed[TARGET]
 
-results = evaluate_model(model, X, y, cv=5)
+    print(f"    Number of features: {len(feature_cols)}")
+    print("Categorical features:", categorical_cols)
+    print("Numerical features:", numerical_cols)
 
-print("    Cross-validation results:")
+    # --------------------------------------------------------
+    # Build model
+    # --------------------------------------------------------
 
-for metric, value in results.items():
-    print(f"      - {metric}: {value:.4f}")
+    model = build_decision_tree_model(
+        categorical_cols,
+        numerical_cols
+    )
+
+    # --------------------------------------------------------
+    # Train
+    # --------------------------------------------------------
+
+    model.fit(X_train, y_train)
+
+    # --------------------------------------------------------
+    # Validation prediction
+    # --------------------------------------------------------
+
+    y_pred = model.predict(X_val)
+
+    # --------------------------------------------------------
+    # Store OOF predictions
+    # --------------------------------------------------------
+
+    oof_predictions.loc[val_fold.index] = y_pred
+
+
+    # --------------------------------------------------------
+    # Metrics
+    # --------------------------------------------------------
+
+    accuracy = accuracy_score(
+        y_val,
+        y_pred
+    )
+
+    precision = precision_score(
+        y_val,
+        y_pred,
+        pos_label="popular",
+        zero_division=0
+    )
+
+    recall = recall_score(
+        y_val,
+        y_pred,
+        pos_label="popular",
+        zero_division=0
+    )
+
+    f1 = f1_score(
+        y_val,
+        y_pred,
+        pos_label="popular",
+        zero_division=0
+    )
+
+    fold_results.append({
+        "fold": fold,
+        "accuracy": accuracy,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1
+    })
+
+    fold_time = time.perf_counter() - fold_start
+
+    print(f"    Accuracy : {accuracy:.4f}")
+    print(f"    Precision: {precision:.4f}")
+    print(f"    Recall   : {recall:.4f}")
+    print(f"    F1       : {f1:.4f}")
+    print(f"    Time     : {fold_time:.4f} seconds")
+
+# ============================================================
+# OOF RESULTS
+# ============================================================
+
+print("\nOOF prediction coverage:")
+print(
+    f"    Predictions: "
+    f"{oof_predictions.notna().sum()} / {len(oof_predictions)}"
+)
+
+valid_oof = oof_predictions.notna()
+
+y_oof = train_df.loc[
+    valid_oof,
+    TARGET
+]
+
+pred_oof = oof_predictions.loc[
+    valid_oof
+]
+
+# ------------------------------------------------------------
+# OOF Confusion Matrix
+# ------------------------------------------------------------
+
+cm = confusion_matrix(
+    y_oof,
+    pred_oof,
+    labels=["unpopular", "popular"]
+)
+
+print("\nOOF Confusion Matrix:")
+print("----------------------------------------")
+print("                 Predicted")
+print("                 unpopular  popular")
+print(
+    f"Actual unpopular   {cm[0, 0]:8d}  {cm[0, 1]:7d}"
+)
+print(
+    f"Actual popular     {cm[1, 0]:8d}  {cm[1, 1]:7d}"
+)
+
+# ------------------------------------------------------------
+# OOF Metrics
+# ------------------------------------------------------------
+
+oof_accuracy = accuracy_score(
+    y_oof,
+    pred_oof
+)
+
+oof_precision = precision_score(
+    y_oof,
+    pred_oof,
+    pos_label="popular",
+    zero_division=0
+)
+
+oof_recall = recall_score(
+    y_oof,
+    pred_oof,
+    pos_label="popular",
+    zero_division=0
+)
+
+oof_f1 = f1_score(
+    y_oof,
+    pred_oof,
+    pos_label="popular",
+    zero_division=0
+)
+
+print("\nOOF metrics:")
+print("----------------------------------------")
+print(f"Accuracy : {oof_accuracy:.4f}")
+print(f"Precision: {oof_precision:.4f}")
+print(f"Recall   : {oof_recall:.4f}")
+print(f"F1       : {oof_f1:.4f}")
+
+# 5. Aggregate results
+print("\n[5/6] Aggregating cross-validation results...")
+
+results_df = pd.DataFrame(fold_results)
+
+print("\nCross-validation results:")
+print("----------------------------------------")
+
+for metric in [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1"
+]:
+
+    mean = results_df[metric].mean()
+    std = results_df[metric].std(ddof=1)
+
+    print(
+        f"{metric.capitalize():<10}: "
+        f"{mean:.4f} ± {std:.4f}"
+    )
+
+
+# 6. Final summary
+print("\n[6/6] Final results...")
+
+print("\n========================================")
+print("DECISION TREE - 5-FOLD CV")
+print("========================================")
+
+for metric in [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1"
+]:
+
+    mean = results_df[metric].mean()
+    std = results_df[metric].std(ddof=1)
+
+    print(
+        f"{metric.capitalize():<10}: "
+        f"{mean:.4f} ± {std:.4f}"
+    )
 
 print("\n=== DECISION TREE EXPERIMENT FINISHED ===\n")

@@ -30,7 +30,7 @@ def build_nn_bert_model():
         early_stopping=True,
         alpha=0.0005,
         random_state=42,
-        verbose=True,
+        verbose=False,
         learning_rate_init=0.002
     )
 

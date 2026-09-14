@@ -1,128 +1,652 @@
 import pandas as pd
+import numpy as np
 import time
 
-from sklearn.metrics import confusion_matrix
-from sklearn.metrics import accuracy_score
+from sklearn.model_selection import StratifiedKFold
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix
+)
 
 from preprocessing.preprocessing import (
     drop_missing_target,
-    preprocess_common
+    fit_preprocessor,
+    transform_preprocessor
 )
 
 from preprocessing.feature_selection import (
     get_full_feature_set
 )
 
-from models.neural_network import build_neural_network_model
-from evaluation.metrics import evaluate_model
+from models.neural_network import (
+    build_neural_network_model
+)
 
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
 
 TRAIN_PATH = "data/train.csv"
-TEST_PATH = "data/test.csv"
-OUTPUT_PATH = "data/predictions_nn.csv"
+
 TARGET = "popularity"
 
+RANDOM_STATE = 42
+N_SPLITS = 5
+
+
+# ============================================================
+# START
+# ============================================================
 
 print("\n=== NEURAL NETWORK EXPERIMENT START ===\n")
 
-# 1. Load data
+
+# ============================================================
+# 1. LOAD DATA
+# ============================================================
+
+print("[1/6] Loading dataset...")
+
 train_df = pd.read_csv(TRAIN_PATH)
-test_df = pd.read_csv(TEST_PATH)
 
-# 2. Clean target
-train_df = drop_missing_target(train_df, TARGET)
+print(f"Train shape (raw): {train_df.shape}")
 
-# 3. Preprocessing
-train_df, test_df = preprocess_common(train_df, test_df)
 
-# 4. Features
-categorical_cols, numerical_cols = get_full_feature_set(train_df)
+# ============================================================
+# 2. CLEAN TARGET
+# ============================================================
 
-X = train_df[categorical_cols + numerical_cols]
+print("\n[2/6] Removing records with missing target...")
 
-# ---- etykiety numeryczne dla MLP ----
+train_df = drop_missing_target(
+    train_df,
+    TARGET
+)
+
+print(
+    f"Train shape after cleaning target: "
+    f"{train_df.shape}"
+)
+
+
+# ============================================================
+# TARGET
+# ============================================================
+
 y = train_df[TARGET].map({
-    "popular": 1,
-    "unpopular": 0
+    "unpopular": 0,
+    "popular": 1
 })
 
-# ---- etykiety tekstowe dla evaluate_model ----
-y_eval = train_df[TARGET]
+if y.isna().any():
+    raise ValueError(
+        "Target contains values other than "
+        "'unpopular' and 'popular'."
+    )
 
-X_test = test_df[categorical_cols + numerical_cols]
+y = y.astype(int)
 
-# 5. Model
-model = build_neural_network_model(
-    categorical_cols,
-    numerical_cols
+
+# ============================================================
+# RAW FEATURES
+# ============================================================
+
+X_raw = train_df.drop(
+    columns=[TARGET]
+).copy()
+
+
+# ============================================================
+# 3. CROSS-VALIDATION SETUP
+# ============================================================
+
+print("\n[3/6] Preparing cross-validation...")
+
+cv = StratifiedKFold(
+    n_splits=N_SPLITS,
+    shuffle=True,
+    random_state=RANDOM_STATE
 )
 
-# 6. Train
-start_time = time.perf_counter()
+print(
+    f"CV: {N_SPLITS}-fold StratifiedKFold"
+)
 
-# liczba cech po preprocessingu
-X_transformed = model.named_steps["preprocess"].fit_transform(X)
-
-print("\nFeature matrix shape after preprocessing:")
-print(X_transformed.shape)
-print("Number of features used by neural network:", X_transformed.shape[1])
-
-model.fit(X, y)
+print(
+    f"Random state: {RANDOM_STATE}"
+)
 
 
-end_time = time.perf_counter()
+# ============================================================
+# RESULT STORAGE
+# ============================================================
 
-train_time = end_time - start_time
-print(f"Training time: {train_time:.2f} seconds")
+fold_accuracy = []
+fold_precision = []
+fold_recall = []
+fold_f1 = []
 
-# === CONFUSION MATRIX ===
-print("\nGenerating confusion matrix...")
+# OOF predictions
+oof_predictions = np.full(
+    len(train_df),
+    -1,
+    dtype=int
+)
 
-# predykcja na train
-y_pred_numeric = model.predict(X)
 
-# zamiana na etykiety tekstowe
-y_pred_labels = pd.Series(y_pred_numeric).map({
-    1: "popular",
-    0: "unpopular"
-})
+# ============================================================
+# 4. RUN CROSS-VALIDATION
+# ============================================================
 
-# macierz pomyłek
+print("\n[4/6] Running cross-validation...")
+
+
+for fold, (train_idx, val_idx) in enumerate(
+    cv.split(X_raw, y),
+    start=1
+):
+
+    print(
+        f"\n--- Fold {fold}/{N_SPLITS} ---"
+    )
+
+    # --------------------------------------------------------
+    # RAW TRAIN / VALIDATION DATA
+    # --------------------------------------------------------
+
+    train_raw = X_raw.iloc[
+        train_idx
+    ].copy()
+
+    val_raw = X_raw.iloc[
+        val_idx
+    ].copy()
+
+    y_train = y.iloc[
+        train_idx
+    ].copy()
+
+    y_val = y.iloc[
+        val_idx
+    ].copy()
+
+
+    # --------------------------------------------------------
+    # HISTORY DATA FOR ACTOR POPULARITY
+    # --------------------------------------------------------
+    #
+    # History MUST contain the target column "popularity".
+    # It contains ONLY observations from the training fold.
+    #
+    # This prevents validation-fold information from leaking
+    # into the historical actor popularity features.
+    # --------------------------------------------------------
+
+    history_train = train_df.iloc[
+        train_idx
+    ].copy()
+
+    print(
+        f"Train size: {len(train_raw)}"
+    )
+
+    print(
+        f"Validation size: {len(val_raw)}"
+    )
+
+
+    # --------------------------------------------------------
+    # FOLD-SPECIFIC PREPROCESSING
+    # --------------------------------------------------------
+    #
+    # Wszystkie parametry zależne od danych są wyznaczane
+    # WYŁĄCZNIE na train foldzie:
+    #
+    # - mediana roku
+    # - TOP 50 kategorii
+    # - TOP 50 aktorów
+    #
+    # Następnie te same parametry są stosowane do validation.
+    # --------------------------------------------------------
+
+    preprocessing_params = fit_preprocessor(
+        train_raw
+    )
+
+
+    # --------------------------------------------------------
+    # TRANSFORM TRAIN
+    # --------------------------------------------------------
+
+    train_processed = transform_preprocessor(
+    train_raw,
+    preprocessing_params,
+    history_df=history_train
+    )
+
+
+    # --------------------------------------------------------
+    # TRANSFORM VALIDATION
+    # --------------------------------------------------------
+
+    val_processed = transform_preprocessor(
+    val_raw,
+    preprocessing_params,
+    history_df=history_train
+    )
+
+
+    # --------------------------------------------------------
+    # FEATURE SELECTION
+    # --------------------------------------------------------
+
+    categorical_cols, numerical_cols = (
+        get_full_feature_set(
+            train_processed
+        )
+    )
+
+    feature_cols = (
+        categorical_cols +
+        numerical_cols
+    )
+
+
+    print(
+        f"Number of features before "
+        f"One-Hot Encoding: {len(feature_cols)}"
+    )
+
+    print(
+        f"Categorical features: "
+        f"{categorical_cols}"
+    )
+
+    print(
+        f"Numerical features: "
+        f"{numerical_cols}"
+    )
+
+
+    # --------------------------------------------------------
+    # CREATE TRAIN / VALIDATION MATRICES
+    # --------------------------------------------------------
+
+    X_train = train_processed[
+        feature_cols
+    ].copy()
+
+    X_val = val_processed[
+        feature_cols
+    ].copy()
+
+
+    # --------------------------------------------------------
+    # BUILD NEW MODEL FOR EVERY FOLD
+    # --------------------------------------------------------
+
+    model = build_neural_network_model(
+        categorical_cols,
+        numerical_cols
+    )
+
+
+    # --------------------------------------------------------
+    # TRAIN + PREDICT
+    # --------------------------------------------------------
+
+    start_time = time.perf_counter()
+
+
+    model.fit(
+        X_train,
+        y_train
+    )
+
+
+    y_pred = model.predict(
+        X_val
+    )
+
+
+    end_time = time.perf_counter()
+
+    elapsed_time = (
+        end_time - start_time
+    )
+
+
+    # --------------------------------------------------------
+    # OOF PREDICTIONS
+    # --------------------------------------------------------
+
+    oof_predictions[
+        val_idx
+    ] = y_pred
+
+
+    # --------------------------------------------------------
+    # NUMBER OF FEATURES AFTER OHE
+    # --------------------------------------------------------
+
+    preprocessor = (
+        model.named_steps[
+            "preprocess"
+        ]
+    )
+
+    transformed_train = (
+        preprocessor.transform(
+            X_train
+        )
+    )
+
+    print(
+        f"Number of features after "
+        f"One-Hot Encoding: "
+        f"{transformed_train.shape[1]}"
+    )
+
+
+    # --------------------------------------------------------
+    # METRICS
+    # --------------------------------------------------------
+
+    accuracy = accuracy_score(
+        y_val,
+        y_pred
+    )
+
+    precision = precision_score(
+        y_val,
+        y_pred,
+        zero_division=0
+    )
+
+    recall = recall_score(
+        y_val,
+        y_pred,
+        zero_division=0
+    )
+
+    f1 = f1_score(
+        y_val,
+        y_pred,
+        zero_division=0
+    )
+
+
+    # --------------------------------------------------------
+    # STORE RESULTS
+    # --------------------------------------------------------
+
+    fold_accuracy.append(
+        accuracy
+    )
+
+    fold_precision.append(
+        precision
+    )
+
+    fold_recall.append(
+        recall
+    )
+
+    fold_f1.append(
+        f1
+    )
+
+
+    # --------------------------------------------------------
+    # PRINT FOLD RESULTS
+    # --------------------------------------------------------
+
+    print(
+        f"Accuracy : {accuracy:.4f}"
+    )
+
+    print(
+        f"Precision: {precision:.4f}"
+    )
+
+    print(
+        f"Recall   : {recall:.4f}"
+    )
+
+    print(
+        f"F1       : {f1:.4f}"
+    )
+
+    print(
+        f"Time     : {elapsed_time:.4f} seconds"
+    )
+
+
+# ============================================================
+# OOF PREDICTION COVERAGE
+# ============================================================
+
+print("\nOOF prediction coverage:")
+
+oof_count = np.sum(
+    oof_predictions != -1
+)
+
+print(
+    f"Predictions: "
+    f"{oof_count} / {len(train_df)}"
+)
+
+
+if oof_count != len(train_df):
+
+    raise RuntimeError(
+        "OOF predictions do not cover "
+        "the entire dataset."
+    )
+
+
+# ============================================================
+# OOF CONFUSION MATRIX
+# ============================================================
+
 cm = confusion_matrix(
-    y_eval,
-    y_pred_labels,
-    labels=["unpopular", "popular"]
+    y,
+    oof_predictions,
+    labels=[0, 1]
 )
 
-print("\nConfusion Matrix:")
-print(cm)
 
-print("\nFormatted confusion matrix:")
-print("                Predicted")
-print("               unpop   pop")
-print(f"Actual unpop   {cm[0][0]}   {cm[0][1]}")
-print(f"Actual pop     {cm[1][0]}   {cm[1][1]}")
+print("\n## OOF Confusion Matrix:\n")
 
-train_accuracy = accuracy_score(y_eval, y_pred_labels)
-print("\nTraining accuracy:", round(train_accuracy, 4))
+print(
+    "             Predicted"
+)
 
-# 7. Evaluate (używamy tekstowych etykiet)
-results = evaluate_model(model, X, y, cv=5)
+print(
+    "             unpopular  popular"
+)
 
-print("Cross-validation results:")
-for k, v in results.items():
-    print(f"{k}: {v:.4f}")
+print(
+    f"Actual unpopular "
+    f"      {cm[0, 0]:6d}    {cm[0, 1]:6d}"
+)
 
-# 8. Predict
-pred_numeric = model.predict(X_test)
+print(
+    f"Actual popular "
+    f"        {cm[1, 0]:6d}    {cm[1, 1]:6d}"
+)
 
-# zamiana 0/1 z powrotem na etykiety tekstowe
-pred_labels = pd.Series(pred_numeric).map({
-    1: "popular",
-    0: "unpopular"
-})
 
-test_df[TARGET] = pred_labels
-test_df.to_csv(OUTPUT_PATH, index=False)
+# ============================================================
+# OOF METRICS
+# ============================================================
 
-print("\n=== NEURAL NETWORK EXPERIMENT FINISHED ===\n")
+oof_accuracy = accuracy_score(
+    y,
+    oof_predictions
+)
+
+oof_precision = precision_score(
+    y,
+    oof_predictions,
+    zero_division=0
+)
+
+oof_recall = recall_score(
+    y,
+    oof_predictions,
+    zero_division=0
+)
+
+oof_f1 = f1_score(
+    y,
+    oof_predictions,
+    zero_division=0
+)
+
+
+print("\n## OOF metrics:\n")
+
+print(
+    f"Accuracy : {oof_accuracy:.4f}"
+)
+
+print(
+    f"Precision: {oof_precision:.4f}"
+)
+
+print(
+    f"Recall   : {oof_recall:.4f}"
+)
+
+print(
+    f"F1       : {oof_f1:.4f}"
+)
+
+
+# ============================================================
+# 5. AGGREGATE CROSS-VALIDATION RESULTS
+# ============================================================
+
+print(
+    "\n[5/6] Aggregating cross-validation results..."
+)
+
+
+accuracy_mean = np.mean(
+    fold_accuracy
+)
+
+accuracy_std = np.std(
+    fold_accuracy,
+    ddof=1
+)
+
+
+precision_mean = np.mean(
+    fold_precision
+)
+
+precision_std = np.std(
+    fold_precision,
+    ddof=1
+)
+
+
+recall_mean = np.mean(
+    fold_recall
+)
+
+recall_std = np.std(
+    fold_recall,
+    ddof=1
+)
+
+
+f1_mean = np.mean(
+    fold_f1
+)
+
+f1_std = np.std(
+    fold_f1,
+    ddof=1
+)
+
+
+# ============================================================
+# CROSS-VALIDATION RESULTS
+# ============================================================
+
+print(
+    "\n## Cross-validation results:\n"
+)
+
+print(
+    f"Accuracy  : "
+    f"{accuracy_mean:.4f} ± "
+    f"{accuracy_std:.4f}"
+)
+
+print(
+    f"Precision : "
+    f"{precision_mean:.4f} ± "
+    f"{precision_std:.4f}"
+)
+
+print(
+    f"Recall    : "
+    f"{recall_mean:.4f} ± "
+    f"{recall_std:.4f}"
+)
+
+print(
+    f"F1        : "
+    f"{f1_mean:.4f} ± "
+    f"{f1_std:.4f}"
+)
+
+
+# ============================================================
+# 6. FINAL RESULTS
+# ============================================================
+
+print(
+    "\n[6/6] Final results..."
+)
+
+print(
+    "\n=== NEURAL NETWORK 5-FOLD CV RESULTS ==="
+)
+
+print(
+    f"Accuracy  : "
+    f"{accuracy_mean:.4f} ± "
+    f"{accuracy_std:.4f}"
+)
+
+print(
+    f"Precision : "
+    f"{precision_mean:.4f} ± "
+    f"{precision_std:.4f}"
+)
+
+print(
+    f"Recall    : "
+    f"{recall_mean:.4f} ± "
+    f"{recall_std:.4f}"
+)
+
+print(
+    f"F1        : "
+    f"{f1_mean:.4f} ± "
+    f"{f1_std:.4f}"
+)
+
+print(
+    "\n=== NEURAL NETWORK EXPERIMENT FINISHED ===\n"
+)

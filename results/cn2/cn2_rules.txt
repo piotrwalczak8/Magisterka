@@ -1,0 +1,3029 @@
+CN2 RULES - 5-FOLD CROSS-VALIDATION
+================================================================================
+Beam width: 5
+Minimum coverage: 1000
+================================================================================
+
+
+================================================================================
+FOLD 1
+================================================================================
+
+Number of rules: 49
+
+Rule 1:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND genre_count_cat!=2 AND writer_cat!=unknown THEN popularity=unpopular 
+
+Coverage       : 1004 / 52676 (1.91%)
+Rule length    : 5
+Quality        : -0.222961
+Class distribution:
+    popular: 36
+    unpopular: 968
+Probabilities  : [0.036779324055666, 0.963220675944334]
+
+Rule 2:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND genre_count_cat==2 AND production_company_cat==other AND language_cat!=Japanese AND country_cat!=France THEN popularity=unpopular 
+
+Coverage       : 1001 / 51672 (1.94%)
+Rule length    : 5
+Quality        : -0.543214
+Class distribution:
+    popular: 125
+    unpopular: 876
+Probabilities  : [0.12562313060817548, 0.8743768693918246]
+
+Rule 3:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND country_cat!=India AND secondary_director_cat!=other AND language_cat!=Hindi AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1000 / 50671 (1.97%)
+Rule length    : 5
+Quality        : -0.462623
+Class distribution:
+    popular: 902
+    unpopular: 98
+Probabilities  : [0.9011976047904192, 0.09880239520958084]
+
+Rule 4:
+--------------------------------------------------------------------------------
+IF language_cat==Japanese AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Action AND genre_cat!=Horror AND genre_cat!=Sci-Fi THEN popularity=popular 
+
+Coverage       : 1002 / 49671 (2.02%)
+Rule length    : 5
+Quality        : -0.522901
+Class distribution:
+    popular: 884
+    unpopular: 118
+Probabilities  : [0.8814741035856574, 0.11852589641434264]
+
+Rule 5:
+--------------------------------------------------------------------------------
+IF genre_cat==Biography AND duration_cat!=short AND country_cat!=Finland AND duration_cat!=very_short AND language_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1000 / 48669 (2.05%)
+Rule length    : 5
+Quality        : -0.617297
+Class distribution:
+    popular: 847
+    unpopular: 153
+Probabilities  : [0.846307385229541, 0.1536926147704591]
+
+Rule 6:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND actor_2_popular_10y_3_cat==1 AND writer_cat!=unknown AND language_cat!=Mandarin THEN popularity=popular 
+
+Coverage       : 1026 / 47669 (2.15%)
+Rule length    : 5
+Quality        : -0.638583
+Class distribution:
+    popular: 860
+    unpopular: 166
+Probabilities  : [0.8375486381322957, 0.16245136186770429]
+
+Rule 7:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND language_cat!=English AND country_cat!=India AND language_cat!=Swedish THEN popularity=popular 
+
+Coverage       : 1280 / 46643 (2.74%)
+Rule length    : 5
+Quality        : -0.629051
+Class distribution:
+    popular: 1078
+    unpopular: 202
+Probabilities  : [0.8416536661466458, 0.15834633385335414]
+
+Rule 8:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND popular_actor_10y_3_count_cat==3+ AND duration_cat==short AND production_company_cat!=Monogram Pictures AND production_company_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1005 / 45363 (2.22%)
+Rule length    : 5
+Quality        : -0.695290
+Class distribution:
+    popular: 817
+    unpopular: 188
+Probabilities  : [0.8123138033763655, 0.18768619662363456]
+
+Rule 9:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND actor_1_popular_10y_3_cat==1 AND country_cat!=India AND actor_2_popular_10y_3_cat==1 AND genre_count_cat!=1 THEN popularity=popular 
+
+Coverage       : 1082 / 44358 (2.44%)
+Rule length    : 5
+Quality        : -0.642820
+Class distribution:
+    popular: 905
+    unpopular: 177
+Probabilities  : [0.8357933579335793, 0.16420664206642066]
+
+Rule 10:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND duration_cat!=long AND production_company_cat!=Hammer Films AND director_cat!=Roger Corman AND writer_cat!=Pupi Avati THEN popularity=unpopular 
+
+Coverage       : 1001 / 43276 (2.31%)
+Rule length    : 5
+Quality        : -0.782804
+Class distribution:
+    popular: 233
+    unpopular: 768
+Probabilities  : [0.2333000997008973, 0.7666999002991027]
+
+Rule 11:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND popular_actor_10y_3_count_cat==0 AND duration_cat!=short THEN popularity=popular 
+
+Coverage       : 1381 / 42275 (3.27%)
+Rule length    : 5
+Quality        : -0.708403
+Class distribution:
+    popular: 1114
+    unpopular: 267
+Probabilities  : [0.8062183658712943, 0.19378163412870572]
+
+Rule 12:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND actor_1_popular_10y_3_cat==1 AND actor_5_popular_10y_3_cat==1 AND genre_cat!=Action AND language_cat!=Hindi THEN popularity=popular 
+
+Coverage       : 1016 / 40894 (2.48%)
+Rule length    : 5
+Quality        : -0.762818
+Class distribution:
+    popular: 791
+    unpopular: 225
+Probabilities  : [0.7779960707269156, 0.2220039292730845]
+
+Rule 13:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND genre_cat!=Action AND actor_2_cat==other AND actor_1_cat!=Govinda AND actor_4_cat!=Anupam Kher THEN popularity=popular 
+
+Coverage       : 1000 / 39878 (2.51%)
+Rule length    : 5
+Quality        : -0.832723
+Class distribution:
+    popular: 736
+    unpopular: 264
+Probabilities  : [0.7355289421157685, 0.26447105788423153]
+
+Rule 14:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND country_cat!=India AND actor_1_popular_10y_3_cat==1 AND actor_2_popular_10y_3_cat==0 AND country_cat!=China THEN popularity=popular 
+
+Coverage       : 1052 / 38878 (2.71%)
+Rule length    : 5
+Quality        : -0.781376
+Class distribution:
+    popular: 808
+    unpopular: 244
+Probabilities  : [0.7675521821631879, 0.23244781783681215]
+
+Rule 15:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND production_company_cat==other AND duration_cat!=long THEN popularity=unpopular 
+
+Coverage       : 1127 / 37826 (2.98%)
+Rule length    : 5
+Quality        : -0.497314
+Class distribution:
+    popular: 123
+    unpopular: 1004
+Probabilities  : [0.10983170947741364, 0.8901682905225864]
+
+Rule 16:
+--------------------------------------------------------------------------------
+IF actor_1_cat!=other AND language_cat!=Hindi AND actor_1_cat!=Nicolas Cage AND country_cat!=Mexico AND writer_cat!=Hing-Ka Chan THEN popularity=popular 
+
+Coverage       : 1001 / 36699 (2.73%)
+Rule length    : 5
+Quality        : -0.869636
+Class distribution:
+    popular: 710
+    unpopular: 291
+Probabilities  : [0.7088733798604188, 0.29112662013958124]
+
+Rule 17:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==short AND genre_cat!=Drama AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1439 / 35698 (4.03%)
+Rule length    : 5
+Quality        : -0.712376
+Class distribution:
+    popular: 281
+    unpopular: 1158
+Probabilities  : [0.19569743233865372, 0.8043025676613463]
+
+Rule 18:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND duration_cat==medium AND country_cat!=France THEN popularity=popular 
+
+Coverage       : 1043 / 34259 (3.04%)
+Rule length    : 5
+Quality        : -0.750493
+Class distribution:
+    popular: 819
+    unpopular: 224
+Probabilities  : [0.784688995215311, 0.215311004784689]
+
+Rule 19:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND language_cat!=English AND production_company_cat!=Nordisk Film AND writer_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1001 / 33216 (3.01%)
+Rule length    : 5
+Quality        : -0.809293
+Class distribution:
+    popular: 752
+    unpopular: 249
+Probabilities  : [0.7507477567298105, 0.24925224327018944]
+
+Rule 20:
+--------------------------------------------------------------------------------
+IF language_cat==French AND genre_cat!=Comedy AND genre_cat!=Action AND genre_cat!=Adventure AND genre_cat!=Mystery THEN popularity=popular 
+
+Coverage       : 1044 / 32215 (3.24%)
+Rule length    : 5
+Quality        : -0.889108
+Class distribution:
+    popular: 724
+    unpopular: 320
+Probabilities  : [0.6931166347992351, 0.3068833652007648]
+
+Rule 21:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND production_company_cat==other AND writer_cat!=Alexandre Dumas THEN popularity=unpopular 
+
+Coverage       : 1001 / 31171 (3.21%)
+Rule length    : 5
+Quality        : -0.763401
+Class distribution:
+    popular: 222
+    unpopular: 779
+Probabilities  : [0.22233300099700898, 0.7776669990029911]
+
+Rule 22:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND country_cat!=India AND genre_count_cat!=1 AND country_cat!=USA AND production_company_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1005 / 30170 (3.33%)
+Rule length    : 5
+Quality        : -0.850800
+Class distribution:
+    popular: 727
+    unpopular: 278
+Probabilities  : [0.7229394240317776, 0.2770605759682224]
+
+Rule 23:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND actor_2_popular_10y_3_cat==1 AND production_company_cat!=Millennium Films AND production_company_cat!=American International Pictures (AIP) THEN popularity=popular 
+
+Coverage       : 1004 / 29165 (3.44%)
+Rule length    : 5
+Quality        : -0.884673
+Class distribution:
+    popular: 700
+    unpopular: 304
+Probabilities  : [0.6968190854870775, 0.30318091451292245]
+
+Rule 24:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==medium AND genre_cat!=Drama AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1304 / 28161 (4.63%)
+Rule length    : 5
+Quality        : -0.825540
+Class distribution:
+    popular: 338
+    unpopular: 966
+Probabilities  : [0.25957120980091886, 0.7404287901990811]
+
+Rule 25:
+--------------------------------------------------------------------------------
+IF actor_count_cat!=7+ AND genre_cat!=Action AND writer_cat!=unknown AND country_cat!=UK AND language_cat!=German THEN popularity=popular 
+
+Coverage       : 1031 / 26857 (3.84%)
+Rule length    : 5
+Quality        : -0.928898
+Class distribution:
+    popular: 676
+    unpopular: 355
+Probabilities  : [0.6553727008712488, 0.34462729912875123]
+
+Rule 26:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND duration_cat==short AND actor_1_popular_10y_3_cat==0 AND production_company_cat==other AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1027 / 25826 (3.98%)
+Rule length    : 5
+Quality        : -0.856034
+Class distribution:
+    popular: 288
+    unpopular: 739
+Probabilities  : [0.28085519922254615, 0.7191448007774538]
+
+Rule 27:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat!=3+ AND language_cat!=Swedish AND popular_actor_10y_3_count_cat!=2 THEN popularity=popular 
+
+Coverage       : 1691 / 24799 (6.82%)
+Rule length    : 5
+Quality        : -0.857473
+Class distribution:
+    popular: 1215
+    unpopular: 476
+Probabilities  : [0.7182516243354992, 0.2817483756645009]
+
+Rule 28:
+--------------------------------------------------------------------------------
+IF production_company_cat==unknown AND actor_1_popular_10y_3_cat==0 AND country_cat!=Czechoslovakia AND country_cat!=Romania AND country_cat!=Soviet Union THEN popularity=unpopular 
+
+Coverage       : 1013 / 23108 (4.38%)
+Rule length    : 5
+Quality        : -0.931800
+Class distribution:
+    popular: 352
+    unpopular: 661
+Probabilities  : [0.3477832512315271, 0.6522167487684729]
+
+Rule 29:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND genre_cat!=Action AND production_company_cat!=Nordisk Film AND popular_actor_10y_3_count_cat!=3+ AND production_company_cat!=Lionsgate THEN popularity=popular 
+
+Coverage       : 1084 / 22095 (4.91%)
+Rule length    : 5
+Quality        : -0.923435
+Class distribution:
+    popular: 717
+    unpopular: 367
+Probabilities  : [0.6611418047882136, 0.3388581952117864]
+
+Rule 30:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND writer_cat!=unknown THEN popularity=unpopular 
+
+Coverage       : 1000 / 21011 (4.76%)
+Rule length    : 5
+Quality        : -0.835666
+Class distribution:
+    popular: 266
+    unpopular: 734
+Probabilities  : [0.26646706586826346, 0.7335329341317365]
+
+Rule 31:
+--------------------------------------------------------------------------------
+IF country_cat==UK AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Adventure AND genre_cat!=Action AND language_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1126 / 20011 (5.63%)
+Rule length    : 5
+Quality        : -0.948172
+Class distribution:
+    popular: 713
+    unpopular: 413
+Probabilities  : [0.6329787234042553, 0.3670212765957447]
+
+Rule 32:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat==Comedy AND actor_1_popular_10y_3_cat==0 AND duration_cat!=long AND country_cat!=Bulgaria THEN popularity=unpopular 
+
+Coverage       : 1346 / 18885 (7.13%)
+Rule length    : 5
+Quality        : -0.942337
+Class distribution:
+    popular: 484
+    unpopular: 862
+Probabilities  : [0.35979228486646886, 0.6402077151335311]
+
+Rule 33:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND language_cat!=Hindi AND language_cat!=Tamil AND secondary_director_cat==none AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1051 / 17539 (5.99%)
+Rule length    : 5
+Quality        : -0.959123
+Class distribution:
+    popular: 650
+    unpopular: 401
+Probabilities  : [0.6182336182336182, 0.3817663817663818]
+
+Rule 34:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND actor_1_popular_10y_3_cat==0 AND actor_3_popular_10y_3_cat==0 AND genre_count_cat!=1 AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1010 / 16488 (6.13%)
+Rule length    : 5
+Quality        : -0.915633
+Class distribution:
+    popular: 334
+    unpopular: 676
+Probabilities  : [0.3310276679841897, 0.6689723320158103]
+
+Rule 35:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND genre_count_cat==3+ AND duration_cat==medium AND country_cat!=Germany AND language_cat!=Spanish THEN popularity=popular 
+
+Coverage       : 1061 / 15478 (6.85%)
+Rule length    : 5
+Quality        : -0.945036
+Class distribution:
+    popular: 676
+    unpopular: 385
+Probabilities  : [0.6368767638758231, 0.36312323612417685]
+
+Rule 36:
+--------------------------------------------------------------------------------
+IF duration_cat==short AND language_cat==English AND actor_3_popular_10y_3_cat==0 AND genre_cat!=Animation AND director_cat!=Roger Corman THEN popularity=unpopular 
+
+Coverage       : 1006 / 14417 (6.98%)
+Rule length    : 5
+Quality        : -0.952770
+Class distribution:
+    popular: 375
+    unpopular: 631
+Probabilities  : [0.373015873015873, 0.626984126984127]
+
+Rule 37:
+--------------------------------------------------------------------------------
+IF genre_cat==Crime AND country_cat!=Canada AND country_cat!=UK AND duration_cat!=very_short AND country_cat!=Ireland THEN popularity=popular 
+
+Coverage       : 1000 / 13411 (7.46%)
+Rule length    : 5
+Quality        : -0.957333
+Class distribution:
+    popular: 621
+    unpopular: 379
+Probabilities  : [0.6207584830339321, 0.37924151696606784]
+
+Rule 38:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND actor_1_popular_10y_3_cat==0 AND language_cat!=Telugu AND language_cat!=Tamil AND country_cat!=Romania THEN popularity=unpopular 
+
+Coverage       : 1057 / 12411 (8.52%)
+Rule length    : 5
+Quality        : -0.960243
+Class distribution:
+    popular: 405
+    unpopular: 652
+Probabilities  : [0.3833805476864967, 0.6166194523135033]
+
+Rule 39:
+--------------------------------------------------------------------------------
+IF language_cat!=English AND genre_count_cat==3+ AND language_cat!=Hindi AND duration_cat!=short AND genre_cat!=Adventure THEN popularity=popular 
+
+Coverage       : 1067 / 11354 (9.40%)
+Rule length    : 5
+Quality        : -0.943366
+Class distribution:
+    popular: 682
+    unpopular: 385
+Probabilities  : [0.6389148737137512, 0.36108512628624884]
+
+Rule 40:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND popular_actor_10y_3_count_cat==0 AND country_cat!=Turkey AND director_cat!=Giannis Dalianidis AND country_cat!=Serbia THEN popularity=popular 
+
+Coverage       : 1000 / 10287 (9.72%)
+Rule length    : 5
+Quality        : -0.975438
+Class distribution:
+    popular: 592
+    unpopular: 408
+Probabilities  : [0.591816367265469, 0.40818363273453095]
+
+Rule 41:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==0 AND language_cat==English AND genre_count_cat!=1 AND duration_cat!=very_short AND country_cat!=Japan THEN popularity=unpopular 
+
+Coverage       : 1022 / 9287 (11.00%)
+Rule length    : 5
+Quality        : -0.973849
+Class distribution:
+    popular: 414
+    unpopular: 608
+Probabilities  : [0.4052734375, 0.5947265625]
+
+Rule 42:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND popular_actor_10y_3_count_cat!=0 AND genre_count_cat!=3+ AND country_cat!=Canada AND country_cat!=Russia THEN popularity=popular 
+
+Coverage       : 1059 / 8265 (12.81%)
+Rule length    : 5
+Quality        : -0.970060
+Class distribution:
+    popular: 637
+    unpopular: 422
+Probabilities  : [0.6013195098963242, 0.3986804901036758]
+
+Rule 43:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND popular_actor_10y_3_count_cat!=0 AND country_cat!=Turkey AND country_cat!=USA AND country_cat!=Romania THEN popularity=unpopular 
+
+Coverage       : 1167 / 7206 (16.19%)
+Rule length    : 5
+Quality        : -0.974445
+Class distribution:
+    popular: 474
+    unpopular: 693
+Probabilities  : [0.40633019674935844, 0.5936698032506416]
+
+Rule 44:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND language_cat!=English AND country_cat!=France AND duration_cat!=long AND actor_1_cat==other THEN popularity=popular 
+
+Coverage       : 1004 / 6039 (16.63%)
+Rule length    : 5
+Quality        : -0.971183
+Class distribution:
+    popular: 602
+    unpopular: 402
+Probabilities  : [0.5994035785288271, 0.40059642147117297]
+
+Rule 45:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat!=3+ AND genre_count_cat==2 AND duration_cat!=very_long AND duration_cat!=very_short AND genre_cat!=Romance THEN popularity=unpopular 
+
+Coverage       : 1036 / 5035 (20.58%)
+Rule length    : 5
+Quality        : -0.986787
+Class distribution:
+    popular: 448
+    unpopular: 588
+Probabilities  : [0.4325626204238921, 0.5674373795761078]
+
+Rule 46:
+--------------------------------------------------------------------------------
+IF actor_5_popular_10y_3_cat==1 AND duration_cat!=long AND actor_1_popular_10y_3_cat==1 AND actor_1_cat!=Sunny Deol AND country_cat!=Ireland THEN popularity=popular 
+
+Coverage       : 1000 / 3999 (25.01%)
+Rule length    : 5
+Quality        : -0.993342
+Class distribution:
+    popular: 548
+    unpopular: 452
+Probabilities  : [0.5479041916167665, 0.45209580838323354]
+
+Rule 47:
+--------------------------------------------------------------------------------
+IF actor_3_popular_10y_3_cat==1 AND director_cat==other AND country_cat!=Hong Kong AND country_cat!=Czechoslovakia AND genre_cat!=Film-Noir THEN popularity=unpopular 
+
+Coverage       : 1000 / 2999 (33.34%)
+Rule length    : 5
+Quality        : -0.990605
+Class distribution:
+    popular: 443
+    unpopular: 557
+Probabilities  : [0.4431137724550898, 0.5568862275449101]
+
+Rule 48:
+--------------------------------------------------------------------------------
+IF genre_count_cat!=1 AND top_actor_count_cat==0 AND language_cat!=Italian AND country_cat!=Spain AND country_cat!=Finland THEN popularity=popular 
+
+Coverage       : 1010 / 1999 (50.53%)
+Rule length    : 5
+Quality        : -0.989793
+Class distribution:
+    popular: 565
+    unpopular: 445
+Probabilities  : [0.5592885375494071, 0.4407114624505929]
+
+Rule 49:
+--------------------------------------------------------------------------------
+IF TRUE THEN popularity=popular 
+
+Coverage       : 52676 / 52676 (100.00%)
+Rule length    : 0
+Quality        : -0.991768
+Class distribution:
+    popular: 29149
+    unpopular: 23527
+Probabilities  : [0.5533619347735298, 0.44663806522647026]
+
+
+================================================================================
+FOLD 2
+================================================================================
+
+Number of rules: 51
+
+Rule 1:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND genre_count_cat!=2 AND country_cat!=Australia THEN popularity=unpopular 
+
+Coverage       : 1016 / 52677 (1.93%)
+Rule length    : 5
+Quality        : -0.206682
+Class distribution:
+    popular: 33
+    unpopular: 983
+Probabilities  : [0.03339882121807466, 0.9666011787819253]
+
+Rule 2:
+--------------------------------------------------------------------------------
+IF language_cat==Japanese AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Action AND genre_cat!=Horror AND production_company_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1036 / 51661 (2.01%)
+Rule length    : 5
+Quality        : -0.482316
+Class distribution:
+    popular: 928
+    unpopular: 108
+Probabilities  : [0.894990366088632, 0.10500963391136801]
+
+Rule 3:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND country_cat!=India AND country_cat!=Australia AND country_cat!=Russia AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1001 / 50625 (1.98%)
+Rule length    : 5
+Quality        : -0.514477
+Class distribution:
+    popular: 886
+    unpopular: 115
+Probabilities  : [0.8843469591226321, 0.1156530408773679]
+
+Rule 4:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND genre_count_cat==2 AND popular_actor_10y_3_count_cat!=3+ AND language_cat!=Japanese AND country_cat!=Czechoslovakia THEN popularity=unpopular 
+
+Coverage       : 1001 / 49624 (2.02%)
+Rule length    : 5
+Quality        : -0.554334
+Class distribution:
+    popular: 129
+    unpopular: 872
+Probabilities  : [0.1296111665004985, 0.8703888334995015]
+
+Rule 5:
+--------------------------------------------------------------------------------
+IF genre_cat==Biography AND duration_cat!=short AND country_cat!=Australia AND language_cat!=Finnish THEN popularity=popular 
+
+Coverage       : 1000 / 48623 (2.06%)
+Rule length    : 4
+Quality        : -0.619760
+Class distribution:
+    popular: 846
+    unpopular: 154
+Probabilities  : [0.845309381237525, 0.15469061876247506]
+
+Rule 6:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND production_company_cat!=other AND production_company_cat!=unknown AND production_company_cat!=Columbia Pictures AND country_cat!=India THEN popularity=popular 
+
+Coverage       : 1002 / 47623 (2.10%)
+Rule length    : 5
+Quality        : -0.591304
+Class distribution:
+    popular: 859
+    unpopular: 143
+Probabilities  : [0.8565737051792829, 0.14342629482071714]
+
+Rule 7:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND language_cat!=English AND country_cat!=India AND genre_count_cat!=3+ THEN popularity=popular 
+
+Coverage       : 1380 / 46621 (2.96%)
+Rule length    : 5
+Quality        : -0.636386
+Class distribution:
+    popular: 1158
+    unpopular: 222
+Probabilities  : [0.8386396526772794, 0.1613603473227207]
+
+Rule 8:
+--------------------------------------------------------------------------------
+IF actor_1_cat!=other AND genre_cat!=Action AND language_cat!=Hindi AND actor_1_cat!=Eric Roberts AND country_cat!=UK THEN popularity=popular 
+
+Coverage       : 1059 / 45241 (2.34%)
+Rule length    : 5
+Quality        : -0.729790
+Class distribution:
+    popular: 843
+    unpopular: 216
+Probabilities  : [0.7954759660697456, 0.20452403393025448]
+
+Rule 9:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND popular_actor_10y_3_count_cat==0 AND duration_cat!=short THEN popularity=popular 
+
+Coverage       : 1293 / 44182 (2.93%)
+Rule length    : 5
+Quality        : -0.659806
+Class distribution:
+    popular: 1072
+    unpopular: 221
+Probabilities  : [0.8285714285714286, 0.17142857142857143]
+
+Rule 10:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND production_company_cat!=other AND duration_cat==short AND language_cat!=German AND country_cat!=Italy THEN popularity=popular 
+
+Coverage       : 1000 / 42889 (2.33%)
+Rule length    : 5
+Quality        : -0.727888
+Class distribution:
+    popular: 797
+    unpopular: 203
+Probabilities  : [0.7964071856287425, 0.20359281437125748]
+
+Rule 11:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND country_cat!=South Korea AND production_company_cat!=Hammer Films AND production_company_cat!=Metro-Goldwyn-Mayer (MGM) AND language_cat!=Russian THEN popularity=unpopular 
+
+Coverage       : 1008 / 41889 (2.41%)
+Rule length    : 5
+Quality        : -0.806527
+Class distribution:
+    popular: 249
+    unpopular: 759
+Probabilities  : [0.24752475247524752, 0.7524752475247525]
+
+Rule 12:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND actor_1_popular_10y_3_cat==1 AND country_cat!=India AND genre_count_cat!=1 AND genre_cat!=Action THEN popularity=popular 
+
+Coverage       : 1236 / 40881 (3.02%)
+Rule length    : 5
+Quality        : -0.710123
+Class distribution:
+    popular: 996
+    unpopular: 240
+Probabilities  : [0.8053311793214862, 0.19466882067851374]
+
+Rule 13:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_count_cat==3+ AND country_cat!=India AND country_cat!=USA AND country_cat!=Bulgaria THEN popularity=popular 
+
+Coverage       : 1021 / 39645 (2.58%)
+Rule length    : 5
+Quality        : -0.827543
+Class distribution:
+    popular: 755
+    unpopular: 266
+Probabilities  : [0.7390029325513197, 0.26099706744868034]
+
+Rule 14:
+--------------------------------------------------------------------------------
+IF country_cat==Canada AND language_cat!=French AND duration_cat!=long AND production_company_cat!=New Line Cinema AND language_cat!=Japanese THEN popularity=unpopular 
+
+Coverage       : 1000 / 38624 (2.59%)
+Rule length    : 5
+Quality        : -0.872565
+Class distribution:
+    popular: 293
+    unpopular: 707
+Probabilities  : [0.2934131736526946, 0.7065868263473054]
+
+Rule 15:
+--------------------------------------------------------------------------------
+IF actor_count_cat!=7+ AND language_cat!=English AND genre_cat!=Action AND country_cat!=Iran AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1001 / 37624 (2.66%)
+Rule length    : 5
+Quality        : -0.869636
+Class distribution:
+    popular: 710
+    unpopular: 291
+Probabilities  : [0.7088733798604188, 0.29112662013958124]
+
+Rule 16:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND popular_actor_10y_3_count_cat==3+ AND duration_cat==medium AND actor_1_popular_10y_3_cat==1 AND production_company_cat!=Universal Pictures THEN popularity=popular 
+
+Coverage       : 1012 / 36623 (2.76%)
+Rule length    : 5
+Quality        : -0.778424
+Class distribution:
+    popular: 779
+    unpopular: 233
+Probabilities  : [0.7692307692307693, 0.23076923076923078]
+
+Rule 17:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND production_company_cat==other AND duration_cat!=long THEN popularity=unpopular 
+
+Coverage       : 1048 / 35611 (2.94%)
+Rule length    : 5
+Quality        : -0.504847
+Class distribution:
+    popular: 117
+    unpopular: 931
+Probabilities  : [0.11238095238095239, 0.8876190476190476]
+
+Rule 18:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND genre_cat!=Drama AND genre_count_cat==1 AND duration_cat!=very_short THEN popularity=unpopular 
+
+Coverage       : 1002 / 34563 (2.90%)
+Rule length    : 5
+Quality        : -0.631149
+Class distribution:
+    popular: 159
+    unpopular: 843
+Probabilities  : [0.1593625498007968, 0.8406374501992032]
+
+Rule 19:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND duration_cat!=short AND popular_actor_10y_3_count_cat!=3+ THEN popularity=popular 
+
+Coverage       : 1173 / 33561 (3.50%)
+Rule length    : 5
+Quality        : -0.769307
+Class distribution:
+    popular: 909
+    unpopular: 264
+Probabilities  : [0.774468085106383, 0.225531914893617]
+
+Rule 20:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND country_cat!=USA AND country_cat!=Germany AND country_cat!=Norway THEN popularity=popular 
+
+Coverage       : 1012 / 32388 (3.12%)
+Rule length    : 5
+Quality        : -0.831011
+Class distribution:
+    popular: 746
+    unpopular: 266
+Probabilities  : [0.7366863905325444, 0.26331360946745563]
+
+Rule 21:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND duration_cat==medium AND actor_2_popular_10y_3_cat==0 AND language_cat!=Persian THEN popularity=popular 
+
+Coverage       : 1080 / 31376 (3.44%)
+Rule length    : 5
+Quality        : -0.825627
+Class distribution:
+    popular: 800
+    unpopular: 280
+Probabilities  : [0.7402957486136784, 0.25970425138632164]
+
+Rule 22:
+--------------------------------------------------------------------------------
+IF country_cat==India AND genre_cat!=Action AND top_actor_count_cat==0 AND language_cat!=Malayalam AND actor_1_cat==other THEN popularity=popular 
+
+Coverage       : 1056 / 30296 (3.49%)
+Rule length    : 5
+Quality        : -0.880363
+Class distribution:
+    popular: 740
+    unpopular: 316
+Probabilities  : [0.7003780718336484, 0.2996219281663516]
+
+Rule 23:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==short AND genre_count_cat!=1 AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1251 / 29240 (4.28%)
+Rule length    : 5
+Quality        : -0.752475
+Class distribution:
+    popular: 270
+    unpopular: 981
+Probabilities  : [0.2162809257781325, 0.7837190742218675]
+
+Rule 24:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND popular_actor_10y_3_count_cat==1 AND country_cat!=India AND language_cat!=Japanese AND production_company_cat!=Paramount Pictures THEN popularity=unpopular 
+
+Coverage       : 1002 / 27989 (3.58%)
+Rule length    : 5
+Quality        : -0.833419
+Class distribution:
+    popular: 265
+    unpopular: 737
+Probabilities  : [0.2649402390438247, 0.7350597609561753]
+
+Rule 25:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND country_cat!=India AND genre_count_cat!=1 AND production_company_cat!=unknown AND secondary_director_cat!=other THEN popularity=popular 
+
+Coverage       : 1003 / 26987 (3.72%)
+Rule length    : 5
+Quality        : -0.893254
+Class distribution:
+    popular: 692
+    unpopular: 311
+Probabilities  : [0.6895522388059702, 0.31044776119402984]
+
+Rule 26:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==1 AND production_company_cat!=other AND genre_cat!=Action AND country_cat!=Iran AND language_cat!=Hindi THEN popularity=popular 
+
+Coverage       : 1020 / 25984 (3.93%)
+Rule length    : 5
+Quality        : -0.895200
+Class distribution:
+    popular: 702
+    unpopular: 318
+Probabilities  : [0.687866927592955, 0.312133072407045]
+
+Rule 27:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND genre_count_cat!=1 AND genre_cat!=Comedy AND duration_cat!=short THEN popularity=unpopular 
+
+Coverage       : 1026 / 24964 (4.11%)
+Rule length    : 5
+Quality        : -0.838625
+Class distribution:
+    popular: 275
+    unpopular: 751
+Probabilities  : [0.26848249027237353, 0.7315175097276264]
+
+Rule 28:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND country_cat!=Iran AND country_cat!=Philippines THEN popularity=popular 
+
+Coverage       : 1001 / 23938 (4.18%)
+Rule length    : 5
+Quality        : -0.873461
+Class distribution:
+    popular: 707
+    unpopular: 294
+Probabilities  : [0.7058823529411765, 0.29411764705882354]
+
+Rule 29:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND duration_cat!=very_short THEN popularity=unpopular 
+
+Coverage       : 1031 / 22937 (4.49%)
+Rule length    : 5
+Quality        : -0.836735
+Class distribution:
+    popular: 275
+    unpopular: 756
+Probabilities  : [0.2671829622458858, 0.7328170377541142]
+
+Rule 30:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND genre_cat==Drama AND country_cat!=Germany AND production_company_cat!=Metro-Goldwyn-Mayer (MGM) AND actor_4_cat!=Anupam Kher THEN popularity=popular 
+
+Coverage       : 1002 / 21906 (4.57%)
+Rule length    : 5
+Quality        : -0.937842
+Class distribution:
+    popular: 647
+    unpopular: 355
+Probabilities  : [0.6454183266932271, 0.3545816733067729]
+
+Rule 31:
+--------------------------------------------------------------------------------
+IF genre_cat==Crime AND country_cat!=USA AND country_cat!=Australia AND language_cat!=Cantonese AND writer_cat==other THEN popularity=popular 
+
+Coverage       : 1082 / 20904 (5.18%)
+Rule length    : 5
+Quality        : -0.939950
+Class distribution:
+    popular: 696
+    unpopular: 386
+Probabilities  : [0.6429889298892989, 0.3570110701107011]
+
+Rule 32:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND genre_count_cat==2 AND popular_actor_10y_3_count_cat!=3+ AND genre_cat!=Drama AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1074 / 19822 (5.42%)
+Rule length    : 5
+Quality        : -0.903692
+Class distribution:
+    popular: 343
+    unpopular: 731
+Probabilities  : [0.31970260223048325, 0.6802973977695167]
+
+Rule 33:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat==Comedy AND actor_1_popular_10y_3_cat==0 AND duration_cat==medium AND country_cat!=Romania THEN popularity=unpopular 
+
+Coverage       : 1023 / 18748 (5.46%)
+Rule length    : 5
+Quality        : -0.953256
+Class distribution:
+    popular: 382
+    unpopular: 641
+Probabilities  : [0.37365853658536585, 0.6263414634146341]
+
+Rule 34:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND duration_cat==medium AND genre_count_cat!=1 AND genre_cat!=Action AND actor_1_popular_10y_3_cat==1 THEN popularity=popular 
+
+Coverage       : 1103 / 17725 (6.22%)
+Rule length    : 5
+Quality        : -0.932397
+Class distribution:
+    popular: 719
+    unpopular: 384
+Probabilities  : [0.6515837104072398, 0.34841628959276016]
+
+Rule 35:
+--------------------------------------------------------------------------------
+IF duration_cat==short AND genre_count_cat==1 AND actor_1_popular_10y_3_cat==0 AND country_cat!=Soviet Union AND country_cat!=Czechoslovakia THEN popularity=unpopular 
+
+Coverage       : 1005 / 16622 (6.05%)
+Rule length    : 5
+Quality        : -0.960872
+Class distribution:
+    popular: 386
+    unpopular: 619
+Probabilities  : [0.3843098311817279, 0.6156901688182721]
+
+Rule 36:
+--------------------------------------------------------------------------------
+IF language_cat!=English AND genre_count_cat==3+ AND genre_cat!=Action AND duration_cat!=short AND genre_cat!=Adventure THEN popularity=popular 
+
+Coverage       : 1036 / 15617 (6.63%)
+Rule length    : 5
+Quality        : -0.930040
+Class distribution:
+    popular: 678
+    unpopular: 358
+Probabilities  : [0.6541425818882466, 0.34585741811175336]
+
+Rule 37:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND country_cat!=USA AND genre_count_cat!=3+ AND country_cat!=Italy AND production_company_cat==other THEN popularity=popular 
+
+Coverage       : 1204 / 14581 (8.26%)
+Rule length    : 5
+Quality        : -0.952266
+Class distribution:
+    popular: 756
+    unpopular: 448
+Probabilities  : [0.6276948590381426, 0.3723051409618574]
+
+Rule 38:
+--------------------------------------------------------------------------------
+IF language_cat==English AND popular_actor_10y_3_count_cat==0 AND genre_cat!=Animation AND actor_count_cat==7+ AND country_cat!=UK THEN popularity=unpopular 
+
+Coverage       : 1117 / 13377 (8.35%)
+Rule length    : 5
+Quality        : -0.960250
+Class distribution:
+    popular: 428
+    unpopular: 689
+Probabilities  : [0.38337801608579086, 0.6166219839142091]
+
+Rule 39:
+--------------------------------------------------------------------------------
+IF top_actor_count_cat!=0 AND language_cat!=Malayalam AND director_cat==other AND genre_cat!=Romance AND language_cat!=Kannada THEN popularity=unpopular 
+
+Coverage       : 1000 / 12260 (8.16%)
+Rule length    : 5
+Quality        : -0.972109
+Class distribution:
+    popular: 402
+    unpopular: 598
+Probabilities  : [0.40219560878243515, 0.5978043912175649]
+
+Rule 40:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND country_cat!=Iran AND language_cat!=Turkish AND writer_cat!=unknown AND country_cat!=Germany THEN popularity=popular 
+
+Coverage       : 1051 / 11260 (9.33%)
+Rule length    : 5
+Quality        : -0.970728
+Class distribution:
+    popular: 631
+    unpopular: 420
+Probabilities  : [0.6001899335232669, 0.3998100664767331]
+
+Rule 41:
+--------------------------------------------------------------------------------
+IF language_cat==English AND duration_cat==short AND genre_cat!=Crime AND genre_cat!=Animation AND director_cat==other THEN popularity=unpopular 
+
+Coverage       : 1022 / 10209 (10.01%)
+Rule length    : 5
+Quality        : -0.953528
+Class distribution:
+    popular: 382
+    unpopular: 640
+Probabilities  : [0.3740234375, 0.6259765625]
+
+Rule 42:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND popular_actor_10y_3_count_cat==0 AND country_cat!=Turkey AND country_cat!=Brazil AND writer_cat!=Ere Kokkonen THEN popularity=popular 
+
+Coverage       : 1000 / 9187 (10.88%)
+Rule length    : 5
+Quality        : -0.964800
+Class distribution:
+    popular: 610
+    unpopular: 390
+Probabilities  : [0.6097804391217565, 0.3902195608782435]
+
+Rule 43:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==1 AND genre_count_cat!=1 AND language_cat!=English AND country_cat!=India AND country_cat!=Poland THEN popularity=popular 
+
+Coverage       : 1001 / 8187 (12.23%)
+Rule length    : 5
+Quality        : -0.971300
+Class distribution:
+    popular: 600
+    unpopular: 401
+Probabilities  : [0.5992023928215354, 0.40079760717846463]
+
+Rule 44:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND country_cat!=India AND actor_1_cat==other AND language_cat!=Japanese AND actor_count_cat!=5-6 THEN popularity=unpopular 
+
+Coverage       : 1002 / 7186 (13.94%)
+Rule length    : 5
+Quality        : -0.975537
+Class distribution:
+    popular: 409
+    unpopular: 593
+Probabilities  : [0.40836653386454186, 0.5916334661354582]
+
+Rule 45:
+--------------------------------------------------------------------------------
+IF genre_count_cat==3+ AND duration_cat!=medium AND language_cat!=Hindi AND country_cat!=Germany AND country_cat!=Brazil THEN popularity=popular 
+
+Coverage       : 1005 / 6184 (16.25%)
+Rule length    : 5
+Quality        : -0.974879
+Class distribution:
+    popular: 596
+    unpopular: 409
+Probabilities  : [0.5928500496524329, 0.407149950347567]
+
+Rule 46:
+--------------------------------------------------------------------------------
+IF language_cat!=English AND actor_1_popular_10y_3_cat==1 AND actor_3_cat==other AND country_cat!=Turkey AND genre_count_cat!=3+ THEN popularity=unpopular 
+
+Coverage       : 1073 / 5179 (20.72%)
+Rule length    : 5
+Quality        : -0.987508
+Class distribution:
+    popular: 466
+    unpopular: 607
+Probabilities  : [0.4344186046511628, 0.5655813953488372]
+
+Rule 47:
+--------------------------------------------------------------------------------
+IF genre_count_cat==3+ AND genre_cat!=Comedy AND actor_2_cat==other AND actor_3_cat!=Pran AND country_cat!=West Germany THEN popularity=unpopular 
+
+Coverage       : 1000 / 4106 (24.35%)
+Rule length    : 5
+Quality        : -0.993886
+Class distribution:
+    popular: 454
+    unpopular: 546
+Probabilities  : [0.4540918163672655, 0.5459081836327345]
+
+Rule 48:
+--------------------------------------------------------------------------------
+IF genre_count_cat!=2 AND actor_4_popular_10y_3_cat==0 AND genre_cat!=Thriller AND actor_3_cat!=none AND country_cat!=Belgium THEN popularity=popular 
+
+Coverage       : 1001 / 3106 (32.23%)
+Rule length    : 5
+Quality        : -0.990458
+Class distribution:
+    popular: 558
+    unpopular: 443
+Probabilities  : [0.5573280159521435, 0.4426719840478564]
+
+Rule 49:
+--------------------------------------------------------------------------------
+IF genre_cat!=Comedy AND duration_cat!=long AND top_actor_count_cat==0 AND country_cat!=Soviet Union AND country_cat!=Taiwan THEN popularity=unpopular 
+
+Coverage       : 1000 / 2105 (47.51%)
+Rule length    : 5
+Quality        : -0.991254
+Class distribution:
+    popular: 445
+    unpopular: 555
+Probabilities  : [0.44510978043912175, 0.5548902195608783]
+
+Rule 50:
+--------------------------------------------------------------------------------
+IF production_company_cat==other AND language_cat!=Portuguese AND country_cat!=Sweden AND language_cat!=Arabic AND genre_cat!=Sci-Fi THEN popularity=popular 
+
+Coverage       : 1000 / 1105 (90.50%)
+Rule length    : 5
+Quality        : -0.995829
+Class distribution:
+    popular: 538
+    unpopular: 462
+Probabilities  : [0.5379241516966068, 0.4620758483033932]
+
+Rule 51:
+--------------------------------------------------------------------------------
+IF TRUE THEN popularity=popular 
+
+Coverage       : 52677 / 52677 (100.00%)
+Rule length    : 0
+Quality        : -0.991771
+Class distribution:
+    popular: 29149
+    unpopular: 23528
+Probabilities  : [0.5533514303612446, 0.4466485696387555]
+
+
+================================================================================
+FOLD 3
+================================================================================
+
+Number of rules: 50
+
+Rule 1:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND genre_count_cat!=2 AND country_cat!=Australia THEN popularity=unpopular 
+
+Coverage       : 1008 / 52677 (1.91%)
+Rule length    : 5
+Quality        : -0.222285
+Class distribution:
+    popular: 36
+    unpopular: 972
+Probabilities  : [0.03663366336633663, 0.9633663366336633]
+
+Rule 2:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND genre_count_cat==2 AND popular_actor_10y_3_count_cat!=3+ AND language_cat!=Japanese AND production_company_cat!=Paramount Pictures THEN popularity=unpopular 
+
+Coverage       : 1018 / 51669 (1.97%)
+Rule length    : 5
+Quality        : -0.497005
+Class distribution:
+    popular: 111
+    unpopular: 907
+Probabilities  : [0.10980392156862745, 0.8901960784313725]
+
+Rule 3:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND country_cat!=India AND secondary_director_cat!=other AND language_cat!=Hindi AND secondary_director_cat!=Armand Schaefer THEN popularity=popular 
+
+Coverage       : 1008 / 50651 (1.99%)
+Rule length    : 5
+Quality        : -0.478979
+Class distribution:
+    popular: 904
+    unpopular: 104
+Probabilities  : [0.8960396039603961, 0.10396039603960396]
+
+Rule 4:
+--------------------------------------------------------------------------------
+IF language_cat==Japanese AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Action AND genre_cat!=Horror AND actor_count_cat!=5-6 THEN popularity=popular 
+
+Coverage       : 1006 / 49643 (2.03%)
+Rule length    : 5
+Quality        : -0.521539
+Class distribution:
+    popular: 888
+    unpopular: 118
+Probabilities  : [0.8819444444444444, 0.11805555555555555]
+
+Rule 5:
+--------------------------------------------------------------------------------
+IF genre_cat==Biography AND duration_cat!=short AND country_cat!=Australia AND country_cat!=Finland THEN popularity=popular 
+
+Coverage       : 1000 / 48637 (2.06%)
+Rule length    : 4
+Quality        : -0.622213
+Class distribution:
+    popular: 845
+    unpopular: 155
+Probabilities  : [0.844311377245509, 0.15568862275449102]
+
+Rule 6:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND production_company_cat!=other AND production_company_cat!=unknown AND country_cat!=India AND production_company_cat!=Lionsgate THEN popularity=popular 
+
+Coverage       : 1074 / 47637 (2.25%)
+Rule length    : 5
+Quality        : -0.611933
+Class distribution:
+    popular: 912
+    unpopular: 162
+Probabilities  : [0.8485130111524164, 0.15148698884758363]
+
+Rule 7:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND language_cat!=Swedish THEN popularity=popular 
+
+Coverage       : 1011 / 46563 (2.17%)
+Rule length    : 5
+Quality        : -0.620504
+Class distribution:
+    popular: 855
+    unpopular: 156
+Probabilities  : [0.8450148075024679, 0.1549851924975321]
+
+Rule 8:
+--------------------------------------------------------------------------------
+IF actor_1_cat!=other AND top_actor_count_cat==0 AND actor_1_cat!=Salman Khan AND actor_1_cat!=Govinda AND actor_1_cat!=Anil Kapoor THEN popularity=popular 
+
+Coverage       : 1002 / 45552 (2.20%)
+Rule length    : 5
+Quality        : -0.723124
+Class distribution:
+    popular: 801
+    unpopular: 201
+Probabilities  : [0.798804780876494, 0.20119521912350596]
+
+Rule 9:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND country_cat!=USA AND country_cat!=India AND genre_count_cat!=1 THEN popularity=popular 
+
+Coverage       : 1005 / 44550 (2.26%)
+Rule length    : 5
+Quality        : -0.667064
+Class distribution:
+    popular: 830
+    unpopular: 175
+Probabilities  : [0.8252234359483615, 0.17477656405163852]
+
+Rule 10:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND actor_1_popular_10y_3_cat==1 AND actor_4_popular_10y_3_cat==1 AND actor_2_popular_10y_3_cat==1 AND genre_cat!=Action THEN popularity=popular 
+
+Coverage       : 1034 / 43545 (2.37%)
+Rule length    : 5
+Quality        : -0.688217
+Class distribution:
+    popular: 844
+    unpopular: 190
+Probabilities  : [0.8156370656370656, 0.18436293436293436]
+
+Rule 11:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND popular_actor_10y_3_count_cat==0 AND duration_cat==medium THEN popularity=popular 
+
+Coverage       : 1230 / 42511 (2.89%)
+Rule length    : 5
+Quality        : -0.700279
+Class distribution:
+    popular: 997
+    unpopular: 233
+Probabilities  : [0.810064935064935, 0.18993506493506493]
+
+Rule 12:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND country_cat!=South Korea AND production_company_cat!=Hammer Films AND production_company_cat!=Universal Pictures AND country_cat!=Soviet Union THEN popularity=unpopular 
+
+Coverage       : 1000 / 41281 (2.42%)
+Rule length    : 5
+Quality        : -0.825234
+Class distribution:
+    popular: 259
+    unpopular: 741
+Probabilities  : [0.25948103792415167, 0.7405189620758483]
+
+Rule 13:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND actor_1_popular_10y_3_cat==1 AND country_cat!=India AND genre_count_cat!=1 AND genre_cat!=Action THEN popularity=popular 
+
+Coverage       : 1021 / 40281 (2.53%)
+Rule length    : 5
+Quality        : -0.703536
+Class distribution:
+    popular: 826
+    unpopular: 195
+Probabilities  : [0.8084066471163245, 0.19159335288367546]
+
+Rule 14:
+--------------------------------------------------------------------------------
+IF actor_count_cat!=7+ AND language_cat!=English AND genre_cat!=Action AND country_cat!=Iran AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1048 / 39260 (2.67%)
+Rule length    : 5
+Quality        : -0.846942
+Class distribution:
+    popular: 761
+    unpopular: 287
+Probabilities  : [0.7257142857142858, 0.2742857142857143]
+
+Rule 15:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND actor_1_popular_10y_3_cat==1 AND actor_5_popular_10y_3_cat==1 AND duration_cat!=very_long AND language_cat!=Hindi THEN popularity=popular 
+
+Coverage       : 1007 / 38212 (2.64%)
+Rule length    : 5
+Quality        : -0.790586
+Class distribution:
+    popular: 768
+    unpopular: 239
+Probabilities  : [0.7621407333994054, 0.23785926660059464]
+
+Rule 16:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND duration_cat!=long AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1184 / 37205 (3.18%)
+Rule length    : 5
+Quality        : -0.494183
+Class distribution:
+    popular: 128
+    unpopular: 1056
+Probabilities  : [0.1087689713322091, 0.8912310286677909]
+
+Rule 17:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND duration_cat!=short AND country_cat!=France THEN popularity=popular 
+
+Coverage       : 1157 / 36021 (3.21%)
+Rule length    : 5
+Quality        : -0.756139
+Class distribution:
+    popular: 905
+    unpopular: 252
+Probabilities  : [0.7817083692838654, 0.2182916307161346]
+
+Rule 18:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND genre_cat!=Drama AND genre_count_cat==1 AND duration_cat!=very_short THEN popularity=unpopular 
+
+Coverage       : 1004 / 34864 (2.88%)
+Rule length    : 5
+Quality        : -0.667454
+Class distribution:
+    popular: 175
+    unpopular: 829
+Probabilities  : [0.1749502982107356, 0.8250497017892644]
+
+Rule 19:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND country_cat!=USA AND production_company_cat!=Canal+ AND production_company_cat!=NH Studioz THEN popularity=popular 
+
+Coverage       : 1000 / 33860 (2.95%)
+Rule length    : 5
+Quality        : -0.799994
+Class distribution:
+    popular: 757
+    unpopular: 243
+Probabilities  : [0.7564870259481038, 0.2435129740518962]
+
+Rule 20:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_count_cat==3+ AND country_cat!=India AND genre_cat!=Drama AND secondary_director_cat==none THEN popularity=popular 
+
+Coverage       : 1037 / 32860 (3.16%)
+Rule length    : 5
+Quality        : -0.862756
+Class distribution:
+    popular: 741
+    unpopular: 296
+Probabilities  : [0.714148219441771, 0.2858517805582291]
+
+Rule 21:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND production_company_cat!=Paramount Pictures AND duration_cat!=very_short THEN popularity=unpopular 
+
+Coverage       : 1238 / 31823 (3.89%)
+Rule length    : 5
+Quality        : -0.764042
+Class distribution:
+    popular: 275
+    unpopular: 963
+Probabilities  : [0.22258064516129034, 0.7774193548387097]
+
+Rule 22:
+--------------------------------------------------------------------------------
+IF language_cat==French AND genre_cat!=Comedy AND genre_cat!=Action AND genre_cat!=Adventure AND genre_cat!=Romance THEN popularity=popular 
+
+Coverage       : 1036 / 30585 (3.39%)
+Rule length    : 5
+Quality        : -0.894107
+Class distribution:
+    popular: 714
+    unpopular: 322
+Probabilities  : [0.6888246628131022, 0.3111753371868979]
+
+Rule 23:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==short AND genre_count_cat!=1 AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1192 / 29549 (4.03%)
+Rule length    : 5
+Quality        : -0.770388
+Class distribution:
+    popular: 269
+    unpopular: 923
+Probabilities  : [0.22613065326633167, 0.7738693467336684]
+
+Rule 24:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat!=3+ AND popular_actor_10y_3_count_cat==0 AND language_cat!=Swedish THEN popularity=popular 
+
+Coverage       : 1006 / 28357 (3.55%)
+Rule length    : 5
+Quality        : -0.849034
+Class distribution:
+    popular: 729
+    unpopular: 277
+Probabilities  : [0.7242063492063492, 0.2757936507936508]
+
+Rule 25:
+--------------------------------------------------------------------------------
+IF country_cat==India AND genre_cat!=Action AND top_actor_count_cat==0 AND language_cat!=Malayalam AND actor_1_cat==other THEN popularity=popular 
+
+Coverage       : 1031 / 27351 (3.77%)
+Rule length    : 5
+Quality        : -0.898028
+Class distribution:
+    popular: 707
+    unpopular: 324
+Probabilities  : [0.6853823814133592, 0.31461761858664083]
+
+Rule 26:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND country_cat==USA AND popular_actor_10y_3_count_cat!=0 AND actor_5_popular_10y_3_cat==0 THEN popularity=popular 
+
+Coverage       : 1197 / 26320 (4.55%)
+Rule length    : 5
+Quality        : -0.907050
+Class distribution:
+    popular: 811
+    unpopular: 386
+Probabilities  : [0.677231025854879, 0.32276897414512096]
+
+Rule 27:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==medium AND genre_count_cat!=1 AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1270 / 25123 (5.06%)
+Rule length    : 5
+Quality        : -0.875439
+Class distribution:
+    popular: 375
+    unpopular: 895
+Probabilities  : [0.29559748427672955, 0.7044025157232704]
+
+Rule 28:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND duration_cat!=very_short THEN popularity=unpopular 
+
+Coverage       : 1144 / 23853 (4.80%)
+Rule length    : 5
+Quality        : -0.814037
+Class distribution:
+    popular: 288
+    unpopular: 856
+Probabilities  : [0.25218150087260033, 0.7478184991273996]
+
+Rule 29:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND country_cat!=India AND country_cat!=Turkey AND writer_cat==other AND genre_count_cat!=3+ THEN popularity=popular 
+
+Coverage       : 1216 / 22709 (5.35%)
+Rule length    : 5
+Quality        : -0.926041
+Class distribution:
+    popular: 801
+    unpopular: 415
+Probabilities  : [0.6584564860426929, 0.3415435139573071]
+
+Rule 30:
+--------------------------------------------------------------------------------
+IF country_cat==UK AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Adventure AND language_cat==English AND duration_cat!=very_short THEN popularity=popular 
+
+Coverage       : 1161 / 21493 (5.40%)
+Rule length    : 5
+Quality        : -0.956705
+Class distribution:
+    popular: 722
+    unpopular: 439
+Probabilities  : [0.6216680997420464, 0.37833190025795355]
+
+Rule 31:
+--------------------------------------------------------------------------------
+IF duration_cat==short AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND genre_cat!=Animation AND genre_count_cat!=1 THEN popularity=unpopular 
+
+Coverage       : 1168 / 20332 (5.74%)
+Rule length    : 5
+Quality        : -0.906455
+Class distribution:
+    popular: 376
+    unpopular: 792
+Probabilities  : [0.32222222222222224, 0.6777777777777778]
+
+Rule 32:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND country_cat!=Iran AND popular_actor_10y_3_count_cat!=0 AND country_cat!=Spain THEN popularity=popular 
+
+Coverage       : 1099 / 19164 (5.73%)
+Rule length    : 5
+Quality        : -0.886021
+Class distribution:
+    popular: 765
+    unpopular: 334
+Probabilities  : [0.695731153496821, 0.3042688465031789]
+
+Rule 33:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat==Comedy AND actor_1_popular_10y_3_cat==0 AND duration_cat!=very_short AND production_company_cat!=unknown THEN popularity=unpopular 
+
+Coverage       : 1365 / 18065 (7.56%)
+Rule length    : 5
+Quality        : -0.947208
+Class distribution:
+    popular: 499
+    unpopular: 866
+Probabilities  : [0.365764447695684, 0.634235552304316]
+
+Rule 34:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND genre_count_cat==3+ AND language_cat!=English AND language_cat!=Hindi AND country_cat!=Iran THEN popularity=popular 
+
+Coverage       : 1014 / 16700 (6.07%)
+Rule length    : 5
+Quality        : -0.908117
+Class distribution:
+    popular: 686
+    unpopular: 328
+Probabilities  : [0.6761811023622047, 0.32381889763779526]
+
+Rule 35:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND actor_1_popular_10y_3_cat==0 AND language_cat!=Tamil AND language_cat!=Telugu AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1066 / 15686 (6.80%)
+Rule length    : 5
+Quality        : -0.945177
+Class distribution:
+    popular: 387
+    unpopular: 679
+Probabilities  : [0.36329588014981273, 0.6367041198501873]
+
+Rule 36:
+--------------------------------------------------------------------------------
+IF language_cat!=English AND genre_count_cat==3+ AND duration_cat!=short AND top_actor_count_cat==0 AND genre_cat!=Adventure THEN popularity=popular 
+
+Coverage       : 1033 / 14620 (7.07%)
+Rule length    : 5
+Quality        : -0.934457
+Class distribution:
+    popular: 671
+    unpopular: 362
+Probabilities  : [0.6492753623188405, 0.3507246376811594]
+
+Rule 37:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==1 AND language_cat==English AND genre_count_cat!=1 AND genre_cat!=Animation AND country_cat!=Australia THEN popularity=unpopular 
+
+Coverage       : 1093 / 13587 (8.04%)
+Rule length    : 5
+Quality        : -0.969212
+Class distribution:
+    popular: 434
+    unpopular: 659
+Probabilities  : [0.3972602739726027, 0.6027397260273972]
+
+Rule 38:
+--------------------------------------------------------------------------------
+IF genre_count_cat==2 AND language_cat!=English AND actor_1_popular_10y_3_cat==1 AND country_cat!=France AND duration_cat!=long THEN popularity=popular 
+
+Coverage       : 1009 / 12494 (8.08%)
+Rule length    : 5
+Quality        : -0.971182
+Class distribution:
+    popular: 605
+    unpopular: 404
+Probabilities  : [0.599406528189911, 0.40059347181008903]
+
+Rule 39:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND duration_cat==short AND country_cat!=Turkey AND country_cat!=Soviet Union AND language_cat!=Greek THEN popularity=unpopular 
+
+Coverage       : 1000 / 11485 (8.71%)
+Rule length    : 5
+Quality        : -0.977539
+Class distribution:
+    popular: 412
+    unpopular: 588
+Probabilities  : [0.4121756487025948, 0.5878243512974052]
+
+Rule 40:
+--------------------------------------------------------------------------------
+IF actor_5_popular_10y_3_cat==1 AND country_cat==USA AND duration_cat!=very_short AND popular_actor_10y_3_count_cat!=2 AND director_cat!=Lew Landers THEN popularity=popular 
+
+Coverage       : 1006 / 10485 (9.59%)
+Rule length    : 5
+Quality        : -0.982584
+Class distribution:
+    popular: 581
+    unpopular: 425
+Probabilities  : [0.5773809523809523, 0.4226190476190476]
+
+Rule 41:
+--------------------------------------------------------------------------------
+IF language_cat==English AND popular_actor_10y_3_count_cat==0 AND country_cat!=UK AND genre_cat!=Animation AND genre_cat!=Comedy THEN popularity=unpopular 
+
+Coverage       : 1038 / 9479 (10.95%)
+Rule length    : 5
+Quality        : -0.970270
+Class distribution:
+    popular: 414
+    unpopular: 624
+Probabilities  : [0.39903846153846156, 0.6009615384615384]
+
+Rule 42:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==0 AND language_cat!=English AND genre_count_cat==2 AND country_cat!=Turkey AND genre_cat!=Adventure THEN popularity=popular 
+
+Coverage       : 1088 / 8441 (12.89%)
+Rule length    : 5
+Quality        : -0.972957
+Class distribution:
+    popular: 649
+    unpopular: 439
+Probabilities  : [0.5963302752293578, 0.4036697247706422]
+
+Rule 43:
+--------------------------------------------------------------------------------
+IF genre_count_cat==2 AND popular_actor_10y_3_count_cat!=1 AND actor_4_popular_10y_3_cat==0 AND country_cat!=UK AND actor_5_cat!=none THEN popularity=unpopular 
+
+Coverage       : 1002 / 7353 (13.63%)
+Rule length    : 5
+Quality        : -0.982893
+Class distribution:
+    popular: 424
+    unpopular: 578
+Probabilities  : [0.42330677290836655, 0.5766932270916335]
+
+Rule 44:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==0 AND production_company_cat!=unknown AND country_cat!=Germany AND language_cat!=Finnish AND director_cat!=Jesús Franco THEN popularity=popular 
+
+Coverage       : 1002 / 6351 (15.78%)
+Rule length    : 5
+Quality        : -0.985050
+Class distribution:
+    popular: 573
+    unpopular: 429
+Probabilities  : [0.5717131474103586, 0.42828685258964144]
+
+Rule 45:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND duration_cat!=short AND genre_cat!=Romance AND country_cat!=Yugoslavia THEN popularity=unpopular 
+
+Coverage       : 1158 / 5349 (21.65%)
+Rule length    : 5
+Quality        : -0.981710
+Class distribution:
+    popular: 487
+    unpopular: 671
+Probabilities  : [0.4206896551724138, 0.5793103448275863]
+
+Rule 46:
+--------------------------------------------------------------------------------
+IF duration_cat==medium AND actor_1_popular_10y_3_cat==1 AND genre_cat!=Action AND country_cat!=Canada AND country_cat!=Australia THEN popularity=popular 
+
+Coverage       : 1084 / 4191 (25.86%)
+Rule length    : 5
+Quality        : -0.984227
+Class distribution:
+    popular: 622
+    unpopular: 462
+Probabilities  : [0.5736648250460405, 0.4263351749539595]
+
+Rule 47:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat!=1 AND top_actor_count_cat==0 AND genre_count_cat!=1 AND genre_cat!=Animation AND genre_cat!=Crime THEN popularity=unpopular 
+
+Coverage       : 1014 / 3107 (32.64%)
+Rule length    : 5
+Quality        : -0.984578
+Class distribution:
+    popular: 433
+    unpopular: 581
+Probabilities  : [0.4271653543307087, 0.5728346456692913]
+
+Rule 48:
+--------------------------------------------------------------------------------
+IF genre_count_cat!=3+ AND genre_cat!=Adventure AND language_cat!=Persian AND country_cat!=Netherlands AND country_cat!=Sweden THEN popularity=popular 
+
+Coverage       : 1045 / 2093 (49.93%)
+Rule length    : 5
+Quality        : -0.987928
+Class distribution:
+    popular: 590
+    unpopular: 455
+Probabilities  : [0.5644699140401146, 0.4355300859598854]
+
+Rule 49:
+--------------------------------------------------------------------------------
+IF language_cat!=Cantonese AND country_cat!=Soviet Union AND country_cat!=Czechoslovakia THEN popularity=unpopular 
+
+Coverage       : 1000 / 1048 (95.42%)
+Rule length    : 3
+Quality        : -0.997402
+Class distribution:
+    popular: 470
+    unpopular: 530
+Probabilities  : [0.47005988023952094, 0.5299401197604791]
+
+Rule 50:
+--------------------------------------------------------------------------------
+IF TRUE THEN popularity=popular 
+
+Coverage       : 52677 / 52677 (100.00%)
+Rule length    : 0
+Quality        : -0.991765
+Class distribution:
+    popular: 29150
+    unpopular: 23527
+Probabilities  : [0.5533704132576549, 0.44662958674234515]
+
+
+================================================================================
+FOLD 4
+================================================================================
+
+Number of rules: 50
+
+Rule 1:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND genre_count_cat!=2 AND production_company_cat!=New Line Cinema THEN popularity=unpopular 
+
+Coverage       : 1040 / 52677 (1.97%)
+Rule length    : 5
+Quality        : -0.221631
+Class distribution:
+    popular: 37
+    unpopular: 1003
+Probabilities  : [0.036468330134357005, 0.963531669865643]
+
+Rule 2:
+--------------------------------------------------------------------------------
+IF language_cat==Japanese AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Action AND genre_cat!=Horror AND genre_cat!=Mystery THEN popularity=popular 
+
+Coverage       : 1079 / 51637 (2.09%)
+Rule length    : 5
+Quality        : -0.469289
+Class distribution:
+    popular: 971
+    unpopular: 108
+Probabilities  : [0.8991674375578168, 0.10083256244218317]
+
+Rule 3:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND country_cat!=India AND production_company_cat!=Republic Pictures (I) AND country_cat!=Russia AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1005 / 50558 (1.99%)
+Rule length    : 5
+Quality        : -0.507226
+Class distribution:
+    popular: 892
+    unpopular: 113
+Probabilities  : [0.8867924528301887, 0.11320754716981132]
+
+Rule 4:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND production_company_cat==other AND duration_cat!=long THEN popularity=unpopular 
+
+Coverage       : 1013 / 49553 (2.04%)
+Rule length    : 5
+Quality        : -0.486583
+Class distribution:
+    popular: 107
+    unpopular: 906
+Probabilities  : [0.10640394088669951, 0.8935960591133005]
+
+Rule 5:
+--------------------------------------------------------------------------------
+IF genre_cat==Biography AND duration_cat!=short AND country_cat!=Finland AND language_cat!=unknown AND language_cat!=Telugu THEN popularity=popular 
+
+Coverage       : 1000 / 48540 (2.06%)
+Rule length    : 5
+Quality        : -0.602282
+Class distribution:
+    popular: 853
+    unpopular: 147
+Probabilities  : [0.8522954091816367, 0.14770459081836326]
+
+Rule 6:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND actor_2_popular_10y_3_cat==1 AND writer_cat!=unknown AND country_cat!=Poland THEN popularity=popular 
+
+Coverage       : 1002 / 47540 (2.11%)
+Rule length    : 5
+Quality        : -0.614070
+Class distribution:
+    popular: 850
+    unpopular: 152
+Probabilities  : [0.8476095617529881, 0.15239043824701196]
+
+Rule 7:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND language_cat!=English AND language_cat!=Hindi AND actor_3_popular_10y_3_cat==0 THEN popularity=popular 
+
+Coverage       : 1220 / 46538 (2.62%)
+Rule length    : 5
+Quality        : -0.639772
+Class distribution:
+    popular: 1022
+    unpopular: 198
+Probabilities  : [0.837152209492635, 0.16284779050736498]
+
+Rule 8:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND production_company_cat!=other AND genre_count_cat==3+ AND genre_cat!=Action AND country_cat==USA THEN popularity=popular 
+
+Coverage       : 1029 / 45318 (2.27%)
+Rule length    : 5
+Quality        : -0.668853
+Class distribution:
+    popular: 849
+    unpopular: 180
+Probabilities  : [0.8244422890397672, 0.1755577109602328]
+
+Rule 9:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND actor_2_popular_10y_3_cat==1 AND country_cat!=India AND actor_1_popular_10y_3_cat==1 AND genre_count_cat!=1 THEN popularity=popular 
+
+Coverage       : 1018 / 44289 (2.30%)
+Rule length    : 5
+Quality        : -0.653055
+Class distribution:
+    popular: 847
+    unpopular: 171
+Probabilities  : [0.8313725490196079, 0.16862745098039217]
+
+Rule 10:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND duration_cat!=short AND popular_actor_10y_3_count_cat==0 THEN popularity=popular 
+
+Coverage       : 1307 / 43271 (3.02%)
+Rule length    : 5
+Quality        : -0.691229
+Class distribution:
+    popular: 1065
+    unpopular: 242
+Probabilities  : [0.8143621084797555, 0.18563789152024446]
+
+Rule 11:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND country_cat!=UK AND writer_cat!=Sergey A. AND production_company_cat!=Metro-Goldwyn-Mayer (MGM) AND language_cat!=Kannada THEN popularity=unpopular 
+
+Coverage       : 1010 / 41964 (2.41%)
+Rule length    : 5
+Quality        : -0.813624
+Class distribution:
+    popular: 254
+    unpopular: 756
+Probabilities  : [0.2519762845849802, 0.7480237154150198]
+
+Rule 12:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND popular_actor_10y_3_count_cat==3+ AND genre_cat!=Action AND actor_2_popular_10y_3_cat==1 AND actor_1_popular_10y_3_cat==1 THEN popularity=popular 
+
+Coverage       : 1087 / 40954 (2.65%)
+Rule length    : 5
+Quality        : -0.742764
+Class distribution:
+    popular: 858
+    unpopular: 229
+Probabilities  : [0.7887970615243343, 0.21120293847566574]
+
+Rule 13:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND country_cat!=India AND actor_1_popular_10y_3_cat==1 AND actor_2_popular_10y_3_cat==0 AND secondary_director_cat==none THEN popularity=popular 
+
+Coverage       : 1141 / 39867 (2.86%)
+Rule length    : 5
+Quality        : -0.781917
+Class distribution:
+    popular: 876
+    unpopular: 265
+Probabilities  : [0.7672790901137357, 0.2327209098862642]
+
+Rule 14:
+--------------------------------------------------------------------------------
+IF actor_1_cat!=other AND language_cat!=Hindi AND actor_1_cat!=Eric Roberts AND actor_1_cat!=John Wayne AND actor_1_cat!=Burt Reynolds THEN popularity=popular 
+
+Coverage       : 1003 / 38726 (2.59%)
+Rule length    : 5
+Quality        : -0.852939
+Class distribution:
+    popular: 724
+    unpopular: 279
+Probabilities  : [0.7213930348258707, 0.27860696517412936]
+
+Rule 15:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND duration_cat!=long AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1161 / 37723 (3.08%)
+Rule length    : 5
+Quality        : -0.498069
+Class distribution:
+    popular: 127
+    unpopular: 1034
+Probabilities  : [0.11006018916595013, 0.8899398108340498]
+
+Rule 16:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND duration_cat==medium AND genre_count_cat==1 AND country_cat!=France THEN popularity=popular 
+
+Coverage       : 1049 / 36562 (2.87%)
+Rule length    : 5
+Quality        : -0.762285
+Class distribution:
+    popular: 817
+    unpopular: 232
+Probabilities  : [0.7783063748810657, 0.22169362511893434]
+
+Rule 17:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND genre_count_cat==1 AND genre_cat!=Drama AND language_cat==English THEN popularity=unpopular 
+
+Coverage       : 1008 / 35513 (2.84%)
+Rule length    : 5
+Quality        : -0.665899
+Class distribution:
+    popular: 175
+    unpopular: 833
+Probabilities  : [0.17425742574257425, 0.8257425742574257]
+
+Rule 18:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND country_cat!=India AND genre_count_cat!=1 AND language_cat!=English AND language_cat!=Cantonese THEN popularity=popular 
+
+Coverage       : 1000 / 34505 (2.90%)
+Rule length    : 5
+Quality        : -0.837127
+Class distribution:
+    popular: 733
+    unpopular: 267
+Probabilities  : [0.7325349301397206, 0.26746506986027946]
+
+Rule 19:
+--------------------------------------------------------------------------------
+IF actor_count_cat!=7+ AND language_cat!=English AND country_cat!=Egypt AND country_cat!=Turkey AND director_cat!=Joe D'Amato THEN popularity=popular 
+
+Coverage       : 1011 / 33505 (3.02%)
+Rule length    : 5
+Quality        : -0.920261
+Class distribution:
+    popular: 672
+    unpopular: 339
+Probabilities  : [0.6643632773938796, 0.33563672260612043]
+
+Rule 20:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND country_cat!=USA AND country_cat!=India AND country_cat!=Germany THEN popularity=popular 
+
+Coverage       : 1138 / 32494 (3.50%)
+Rule length    : 5
+Quality        : -0.829545
+Class distribution:
+    popular: 840
+    unpopular: 298
+Probabilities  : [0.737719298245614, 0.26228070175438595]
+
+Rule 21:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND popular_actor_10y_3_count_cat!=3+ AND language_cat==English AND production_company_cat==other AND popular_actor_10y_3_count_cat!=0 THEN popularity=unpopular 
+
+Coverage       : 1005 / 31356 (3.21%)
+Rule length    : 5
+Quality        : -0.756334
+Class distribution:
+    popular: 219
+    unpopular: 786
+Probabilities  : [0.21847070506454816, 0.7815292949354519]
+
+Rule 22:
+--------------------------------------------------------------------------------
+IF country_cat==India AND genre_cat!=Action AND duration_cat!=long AND actor_1_cat==other AND actor_4_cat!=Anupam Kher THEN popularity=popular 
+
+Coverage       : 1003 / 30351 (3.30%)
+Rule length    : 5
+Quality        : -0.876486
+Class distribution:
+    popular: 706
+    unpopular: 297
+Probabilities  : [0.7034825870646766, 0.2965174129353234]
+
+Rule 23:
+--------------------------------------------------------------------------------
+IF language_cat==French AND genre_cat!=Comedy AND genre_cat!=Action AND genre_cat!=Romance AND country_cat!=Spain THEN popularity=popular 
+
+Coverage       : 1001 / 29348 (3.41%)
+Rule length    : 5
+Quality        : -0.905119
+Class distribution:
+    popular: 680
+    unpopular: 321
+Probabilities  : [0.678963110667996, 0.32103688933200397]
+
+Rule 24:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==short AND genre_count_cat!=1 AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1271 / 28347 (4.48%)
+Rule length    : 5
+Quality        : -0.769228
+Class distribution:
+    popular: 286
+    unpopular: 985
+Probabilities  : [0.22545168892380205, 0.7745483110761979]
+
+Rule 25:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND duration_cat==medium AND language_cat!=Persian AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1004 / 27076 (3.71%)
+Rule length    : 5
+Quality        : -0.835573
+Class distribution:
+    popular: 737
+    unpopular: 267
+Probabilities  : [0.7335984095427436, 0.2664015904572565]
+
+Rule 26:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat!=Action AND genre_cat!=Comedy AND genre_cat!=Sci-Fi AND language_cat!=German THEN popularity=popular 
+
+Coverage       : 1000 / 26072 (3.84%)
+Rule length    : 5
+Quality        : -0.929523
+Class distribution:
+    popular: 655
+    unpopular: 345
+Probabilities  : [0.654690618762475, 0.34530938123752497]
+
+Rule 27:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND language_cat==English AND popular_actor_10y_3_count_cat!=3+ AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1084 / 25072 (4.32%)
+Rule length    : 5
+Quality        : -0.815635
+Class distribution:
+    popular: 274
+    unpopular: 810
+Probabilities  : [0.2532228360957643, 0.7467771639042358]
+
+Rule 28:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==1 AND production_company_cat!=other AND production_company_cat!=unknown AND country_cat==USA AND production_company_cat!=Millennium Films THEN popularity=popular 
+
+Coverage       : 1001 / 23988 (4.17%)
+Rule length    : 5
+Quality        : -0.917628
+Class distribution:
+    popular: 668
+    unpopular: 333
+Probabilities  : [0.6669990029910269, 0.33300099700897307]
+
+Rule 29:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==medium AND genre_count_cat!=1 AND production_company_cat==other THEN popularity=unpopular 
+
+Coverage       : 1273 / 22987 (5.54%)
+Rule length    : 5
+Quality        : -0.886133
+Class distribution:
+    popular: 387
+    unpopular: 886
+Probabilities  : [0.3043137254901961, 0.6956862745098039]
+
+Rule 30:
+--------------------------------------------------------------------------------
+IF production_company_cat==unknown AND actor_4_popular_10y_3_cat==0 AND country_cat!=Romania AND country_cat!=Bulgaria AND genre_cat!=Musical THEN popularity=unpopular 
+
+Coverage       : 1000 / 21714 (4.61%)
+Rule length    : 5
+Quality        : -0.961497
+Class distribution:
+    popular: 385
+    unpopular: 615
+Probabilities  : [0.3852295409181637, 0.6147704590818364]
+
+Rule 31:
+--------------------------------------------------------------------------------
+IF country_cat==UK AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Adventure AND genre_cat!=Action AND language_cat==English THEN popularity=popular 
+
+Coverage       : 1181 / 20714 (5.70%)
+Rule length    : 5
+Quality        : -0.957574
+Class distribution:
+    popular: 733
+    unpopular: 448
+Probabilities  : [0.6204564666103127, 0.3795435333896872]
+
+Rule 32:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND country_cat!=India AND country_cat!=Germany AND production_company_cat!=Millennium Films AND production_company_cat!=RKO Radio Pictures THEN popularity=popular 
+
+Coverage       : 1020 / 19533 (5.22%)
+Rule length    : 5
+Quality        : -0.956927
+Class distribution:
+    popular: 634
+    unpopular: 386
+Probabilities  : [0.6213307240704501, 0.3786692759295499]
+
+Rule 33:
+--------------------------------------------------------------------------------
+IF language_cat==English AND duration_cat==short AND actor_1_popular_10y_3_cat==0 AND genre_cat!=Animation AND country_cat!=UK THEN popularity=unpopular 
+
+Coverage       : 1041 / 18513 (5.62%)
+Rule length    : 5
+Quality        : -0.903208
+Class distribution:
+    popular: 332
+    unpopular: 709
+Probabilities  : [0.3192713326941515, 0.6807286673058485]
+
+Rule 34:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND language_cat!=Italian AND language_cat!=Swedish AND country_cat!=Australia THEN popularity=popular 
+
+Coverage       : 1000 / 17472 (5.72%)
+Rule length    : 5
+Quality        : -0.889680
+Class distribution:
+    popular: 693
+    unpopular: 307
+Probabilities  : [0.6926147704590818, 0.3073852295409182]
+
+Rule 35:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat==Comedy AND actor_1_popular_10y_3_cat==0 AND duration_cat!=long AND duration_cat!=very_short THEN popularity=unpopular 
+
+Coverage       : 1327 / 16472 (8.06%)
+Rule length    : 5
+Quality        : -0.947143
+Class distribution:
+    popular: 485
+    unpopular: 842
+Probabilities  : [0.3656884875846501, 0.6343115124153499]
+
+Rule 36:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND genre_count_cat==3+ AND country_cat!=USA AND language_cat!=Hindi AND country_cat!=Germany THEN popularity=popular 
+
+Coverage       : 1053 / 15145 (6.95%)
+Rule length    : 5
+Quality        : -0.922048
+Class distribution:
+    popular: 698
+    unpopular: 355
+Probabilities  : [0.6625592417061611, 0.33744075829383885]
+
+Rule 37:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND actor_1_popular_10y_3_cat==0 AND language_cat!=Telugu AND language_cat!=Tamil AND country_cat!=Japan THEN popularity=unpopular 
+
+Coverage       : 1006 / 14092 (7.14%)
+Rule length    : 5
+Quality        : -0.957138
+Class distribution:
+    popular: 381
+    unpopular: 625
+Probabilities  : [0.37896825396825395, 0.621031746031746]
+
+Rule 38:
+--------------------------------------------------------------------------------
+IF language_cat!=English AND genre_count_cat==3+ AND duration_cat!=short AND language_cat!=Hindi AND country_cat!=Spain THEN popularity=popular 
+
+Coverage       : 1011 / 13086 (7.73%)
+Rule length    : 5
+Quality        : -0.945151
+Class distribution:
+    popular: 644
+    unpopular: 367
+Probabilities  : [0.6367226061204343, 0.36327739387956565]
+
+Rule 39:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND actor_1_popular_10y_3_cat==1 AND country_cat!=USA AND writer_cat!=Ruggero Maccari THEN popularity=unpopular 
+
+Coverage       : 1001 / 12075 (8.29%)
+Rule length    : 5
+Quality        : -0.971878
+Class distribution:
+    popular: 402
+    unpopular: 599
+Probabilities  : [0.4017946161515454, 0.5982053838484547]
+
+Rule 40:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND language_cat!=English AND duration_cat==medium AND country_cat!=France AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1099 / 11074 (9.92%)
+Rule length    : 5
+Quality        : -0.954350
+Class distribution:
+    popular: 687
+    unpopular: 412
+Probabilities  : [0.6248864668483197, 0.3751135331516803]
+
+Rule 41:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==0 AND country_cat==USA AND duration_cat!=long AND genre_count_cat!=1 AND duration_cat!=short THEN popularity=unpopular 
+
+Coverage       : 1016 / 9975 (10.19%)
+Rule length    : 5
+Quality        : -0.965908
+Class distribution:
+    popular: 398
+    unpopular: 618
+Probabilities  : [0.3919449901768173, 0.6080550098231827]
+
+Rule 42:
+--------------------------------------------------------------------------------
+IF actor_5_popular_10y_3_cat==1 AND country_cat==USA AND duration_cat!=very_short AND production_company_cat==other AND genre_cat!=Sci-Fi THEN popularity=popular 
+
+Coverage       : 1003 / 8959 (11.20%)
+Rule length    : 5
+Quality        : -0.973124
+Class distribution:
+    popular: 598
+    unpopular: 405
+Probabilities  : [0.5960199004975124, 0.4039800995024876]
+
+Rule 43:
+--------------------------------------------------------------------------------
+IF language_cat==English AND genre_count_cat==2 AND actor_4_popular_10y_3_cat==0 AND duration_cat!=long AND actor_count_cat==7+ THEN popularity=unpopular 
+
+Coverage       : 1056 / 7956 (13.27%)
+Rule length    : 5
+Quality        : -0.975005
+Class distribution:
+    popular: 430
+    unpopular: 626
+Probabilities  : [0.40737240075614367, 0.5926275992438563]
+
+Rule 44:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND actor_4_popular_10y_3_cat==0 AND actor_5_popular_10y_3_cat==0 AND country_cat!=Turkey AND production_company_cat!=Constantin Film THEN popularity=popular 
+
+Coverage       : 1000 / 6900 (14.49%)
+Rule length    : 5
+Quality        : -0.980511
+Class distribution:
+    popular: 582
+    unpopular: 418
+Probabilities  : [0.5818363273453094, 0.4181636726546906]
+
+Rule 45:
+--------------------------------------------------------------------------------
+IF genre_count_cat==3+ AND genre_cat!=Animation AND actor_4_popular_10y_3_cat==0 AND duration_cat!=very_long AND secondary_director_cat!=other THEN popularity=unpopular 
+
+Coverage       : 1101 / 5900 (18.66%)
+Rule length    : 5
+Quality        : -0.971794
+Class distribution:
+    popular: 442
+    unpopular: 659
+Probabilities  : [0.4016319129646419, 0.5983680870353582]
+
+Rule 46:
+--------------------------------------------------------------------------------
+IF duration_cat==medium AND actor_1_popular_10y_3_cat==1 AND top_actor_count_cat==0 AND country_cat!=Canada AND production_company_cat==other THEN popularity=popular 
+
+Coverage       : 1016 / 4799 (21.17%)
+Rule length    : 5
+Quality        : -0.988877
+Class distribution:
+    popular: 571
+    unpopular: 445
+Probabilities  : [0.5618860510805501, 0.4381139489194499]
+
+Rule 47:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND popular_actor_10y_3_count_cat!=1 AND country_cat!=Australia AND country_cat!=Soviet Union AND country_cat!=France THEN popularity=unpopular 
+
+Coverage       : 1040 / 3783 (27.49%)
+Rule length    : 5
+Quality        : -0.990051
+Class distribution:
+    popular: 459
+    unpopular: 581
+Probabilities  : [0.44145873320537427, 0.5585412667946257]
+
+Rule 48:
+--------------------------------------------------------------------------------
+IF actor_4_popular_10y_3_cat==0 AND genre_cat!=Comedy AND actor_2_popular_10y_3_cat==0 AND country_cat!=Sweden AND language_cat!=Portuguese THEN popularity=popular 
+
+Coverage       : 1001 / 2743 (36.49%)
+Rule length    : 5
+Quality        : -0.983523
+Class distribution:
+    popular: 576
+    unpopular: 425
+Probabilities  : [0.5752741774675972, 0.4247258225324028]
+
+Rule 49:
+--------------------------------------------------------------------------------
+IF genre_cat!=Drama AND genre_cat!=Action AND director_cat==other AND country_cat!=Finland AND language_cat!=Telugu THEN popularity=unpopular 
+
+Coverage       : 1001 / 1742 (57.46%)
+Rule length    : 5
+Quality        : -0.991112
+Class distribution:
+    popular: 445
+    unpopular: 556
+Probabilities  : [0.44466600199401796, 0.555333998005982]
+
+Rule 50:
+--------------------------------------------------------------------------------
+IF TRUE THEN popularity=popular 
+
+Coverage       : 52677 / 52677 (100.00%)
+Rule length    : 0
+Quality        : -0.991765
+Class distribution:
+    popular: 29150
+    unpopular: 23527
+Probabilities  : [0.5533704132576549, 0.44662958674234515]
+
+
+================================================================================
+FOLD 5
+================================================================================
+
+Number of rules: 49
+
+Rule 1:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND popular_actor_10y_3_count_cat==0 AND language_cat==English AND genre_count_cat!=2 AND production_company_cat!=New Line Cinema THEN popularity=unpopular 
+
+Coverage       : 1004 / 52677 (1.91%)
+Rule length    : 5
+Quality        : -0.236970
+Class distribution:
+    unpopular: 965
+    popular: 39
+Probabilities  : [0.9602385685884692, 0.039761431411530816]
+
+Rule 2:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND genre_count_cat==2 AND popular_actor_10y_3_count_cat!=3+ AND language_cat!=Japanese AND language_cat!=Italian THEN popularity=unpopular 
+
+Coverage       : 1019 / 51673 (1.97%)
+Rule length    : 5
+Quality        : -0.505544
+Class distribution:
+    unpopular: 905
+    popular: 114
+Probabilities  : [0.8873653281096964, 0.11263467189030363]
+
+Rule 3:
+--------------------------------------------------------------------------------
+IF genre_cat==Biography AND duration_cat!=short AND country_cat!=Australia AND country_cat!=Finland AND country_cat!=Germany THEN popularity=popular 
+
+Coverage       : 1094 / 50654 (2.16%)
+Rule length    : 5
+Quality        : -0.549310
+Class distribution:
+    unpopular: 139
+    popular: 955
+Probabilities  : [0.12773722627737227, 0.8722627737226277]
+
+Rule 4:
+--------------------------------------------------------------------------------
+IF language_cat==Japanese AND popular_actor_10y_3_count_cat!=0 AND genre_cat!=Action AND genre_cat!=Horror AND genre_cat!=Mystery THEN popularity=popular 
+
+Coverage       : 1021 / 49560 (2.06%)
+Rule length    : 5
+Quality        : -0.474867
+Class distribution:
+    unpopular: 104
+    popular: 917
+Probabilities  : [0.10263929618768329, 0.8973607038123167]
+
+Rule 5:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND genre_cat!=Action AND language_cat!=Hindi AND language_cat!=Malayalam AND language_cat!=Tamil THEN popularity=popular 
+
+Coverage       : 1034 / 48539 (2.13%)
+Rule length    : 5
+Quality        : -0.548297
+Class distribution:
+    unpopular: 131
+    popular: 903
+Probabilities  : [0.1274131274131274, 0.8725868725868726]
+
+Rule 6:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND production_company_cat!=other AND production_company_cat!=unknown AND country_cat!=India AND production_company_cat!=Lionsgate THEN popularity=popular 
+
+Coverage       : 1101 / 47505 (2.32%)
+Rule length    : 5
+Quality        : -0.618522
+Class distribution:
+    unpopular: 169
+    popular: 932
+Probabilities  : [0.1541251133272892, 0.8458748866727108]
+
+Rule 7:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_cat==Drama AND language_cat!=English AND country_cat!=India AND language_cat!=Swedish THEN popularity=popular 
+
+Coverage       : 1602 / 46404 (3.45%)
+Rule length    : 5
+Quality        : -0.624788
+Class distribution:
+    unpopular: 250
+    popular: 1352
+Probabilities  : [0.15648379052369077, 0.8435162094763092]
+
+Rule 8:
+--------------------------------------------------------------------------------
+IF actor_1_cat!=other AND top_actor_count_cat!=1 AND language_cat!=Hindi AND actor_1_cat!=Nicolas Cage AND actor_1_cat!=Daniel Auteuil THEN popularity=popular 
+
+Coverage       : 1062 / 44802 (2.37%)
+Rule length    : 5
+Quality        : -0.723057
+Class distribution:
+    unpopular: 213
+    popular: 849
+Probabilities  : [0.20112781954887218, 0.7988721804511278]
+
+Rule 9:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND duration_cat!=short AND popular_actor_10y_3_count_cat==0 THEN popularity=popular 
+
+Coverage       : 1374 / 43740 (3.14%)
+Rule length    : 5
+Quality        : -0.711919
+Class distribution:
+    unpopular: 268
+    popular: 1106
+Probabilities  : [0.19549418604651161, 0.8045058139534884]
+
+Rule 10:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND production_company_cat!=other AND genre_cat!=Action AND country_cat==USA AND duration_cat!=very_short THEN popularity=popular 
+
+Coverage       : 1446 / 42366 (3.41%)
+Rule length    : 5
+Quality        : -0.748483
+Class distribution:
+    unpopular: 309
+    popular: 1137
+Probabilities  : [0.21408839779005526, 0.7859116022099447]
+
+Rule 11:
+--------------------------------------------------------------------------------
+IF genre_cat==Horror AND duration_cat!=long AND production_company_cat!=The Rank Organisation AND country_cat!=Soviet Union AND country_cat!=South Africa THEN popularity=unpopular 
+
+Coverage       : 1000 / 40920 (2.44%)
+Rule length    : 5
+Quality        : -0.814433
+Class distribution:
+    unpopular: 748
+    popular: 252
+Probabilities  : [0.7475049900199601, 0.25249500998003993]
+
+Rule 12:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND actor_1_popular_10y_3_cat==1 AND country_cat!=India AND actor_2_popular_10y_3_cat==1 AND language_cat!=Mandarin THEN popularity=popular 
+
+Coverage       : 1009 / 39920 (2.53%)
+Rule length    : 5
+Quality        : -0.710282
+Class distribution:
+    unpopular: 196
+    popular: 813
+Probabilities  : [0.19485657764589515, 0.8051434223541049]
+
+Rule 13:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_count_cat==2 AND language_cat!=Hindi AND genre_cat!=Action AND production_company_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1003 / 38911 (2.58%)
+Rule length    : 5
+Quality        : -0.833029
+Class distribution:
+    unpopular: 265
+    popular: 738
+Probabilities  : [0.2646766169154229, 0.7353233830845771]
+
+Rule 14:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND genre_cat==Action AND actor_1_popular_10y_3_cat==0 AND production_company_cat==other AND duration_cat!=long THEN popularity=unpopular 
+
+Coverage       : 1228 / 37908 (3.24%)
+Rule length    : 5
+Quality        : -0.564895
+Class distribution:
+    unpopular: 1065
+    popular: 163
+Probabilities  : [0.8666666666666667, 0.13333333333333333]
+
+Rule 15:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND genre_count_cat==3+ AND genre_cat!=Action AND language_cat!=Hindi AND country_cat!=Spain THEN popularity=popular 
+
+Coverage       : 1017 / 36680 (2.77%)
+Rule length    : 5
+Quality        : -0.843447
+Class distribution:
+    unpopular: 276
+    popular: 741
+Probabilities  : [0.2718351324828263, 0.7281648675171737]
+
+Rule 16:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND duration_cat==medium AND country_cat!=France THEN popularity=popular 
+
+Coverage       : 1039 / 35663 (2.91%)
+Rule length    : 5
+Quality        : -0.739288
+Class distribution:
+    unpopular: 217
+    popular: 822
+Probabilities  : [0.20941402497598463, 0.7905859750240154]
+
+Rule 17:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND genre_cat!=Drama AND genre_count_cat==1 AND language_cat==English THEN popularity=unpopular 
+
+Coverage       : 1006 / 34624 (2.91%)
+Rule length    : 5
+Quality        : -0.653091
+Class distribution:
+    unpopular: 837
+    popular: 169
+Probabilities  : [0.8313492063492064, 0.16865079365079366]
+
+Rule 18:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND actor_1_popular_10y_3_cat==1 AND country_cat!=USA AND country_cat!=Germany AND country_cat!=Iran THEN popularity=popular 
+
+Coverage       : 1000 / 33618 (2.97%)
+Rule length    : 5
+Quality        : -0.858162
+Class distribution:
+    unpopular: 282
+    popular: 718
+Probabilities  : [0.282435129740519, 0.717564870259481]
+
+Rule 19:
+--------------------------------------------------------------------------------
+IF country_cat==Canada AND language_cat!=French AND actor_5_cat!=none AND production_company_cat!=New Line Cinema AND genre_cat!=Musical THEN popularity=unpopular 
+
+Coverage       : 1000 / 32618 (3.07%)
+Rule length    : 5
+Quality        : -0.877593
+Class distribution:
+    unpopular: 703
+    popular: 297
+Probabilities  : [0.7025948103792415, 0.29740518962075846]
+
+Rule 20:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND genre_count_cat==1 AND language_cat!=French AND language_cat!=Swedish THEN popularity=popular 
+
+Coverage       : 1039 / 31618 (3.29%)
+Rule length    : 5
+Quality        : -0.807056
+Class distribution:
+    unpopular: 257
+    popular: 782
+Probabilities  : [0.2478386167146974, 0.7521613832853026]
+
+Rule 21:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND duration_cat==short AND genre_count_cat!=1 AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1240 / 30579 (4.06%)
+Rule length    : 5
+Quality        : -0.756023
+Class distribution:
+    unpopular: 970
+    popular: 270
+Probabilities  : [0.7818035426731079, 0.2181964573268921]
+
+Rule 22:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND genre_cat!=Action AND genre_cat!=Comedy AND production_company_cat!=Monogram Pictures THEN popularity=popular 
+
+Coverage       : 1068 / 29339 (3.64%)
+Rule length    : 5
+Quality        : -0.862944
+Class distribution:
+    unpopular: 305
+    popular: 763
+Probabilities  : [0.28598130841121494, 0.7140186915887851]
+
+Rule 23:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND genre_count_cat!=1 AND genre_cat!=Comedy AND actor_3_cat!=none THEN popularity=unpopular 
+
+Coverage       : 1002 / 28271 (3.54%)
+Rule length    : 5
+Quality        : -0.854688
+Class distribution:
+    unpopular: 722
+    popular: 280
+Probabilities  : [0.7201195219123506, 0.2798804780876494]
+
+Rule 24:
+--------------------------------------------------------------------------------
+IF genre_cat==Drama AND language_cat!=English AND duration_cat==medium AND genre_count_cat==2 AND language_cat!=Persian THEN popularity=popular 
+
+Coverage       : 1011 / 27269 (3.71%)
+Rule length    : 5
+Quality        : -0.817873
+Class distribution:
+    unpopular: 257
+    popular: 754
+Probabilities  : [0.25468904244817375, 0.7453109575518263]
+
+Rule 25:
+--------------------------------------------------------------------------------
+IF duration_cat==very_long AND genre_count_cat!=1 AND actor_2_cat==other AND top_actor_count_cat!=2 AND production_company_cat!=unknown THEN popularity=popular 
+
+Coverage       : 1007 / 26258 (3.84%)
+Rule length    : 5
+Quality        : -0.931876
+Class distribution:
+    unpopular: 350
+    popular: 657
+Probabilities  : [0.3478691774033697, 0.6521308225966304]
+
+Rule 26:
+--------------------------------------------------------------------------------
+IF genre_cat==Crime AND country_cat!=USA AND genre_count_cat!=1 AND language_cat!=Cantonese AND country_cat!=Iran THEN popularity=popular 
+
+Coverage       : 1074 / 25251 (4.25%)
+Rule length    : 5
+Quality        : -0.941408
+Class distribution:
+    unpopular: 385
+    popular: 689
+Probabilities  : [0.3587360594795539, 0.6412639405204461]
+
+Rule 27:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==1 AND genre_cat!=Drama AND production_company_cat==other AND genre_cat!=Animation THEN popularity=unpopular 
+
+Coverage       : 1362 / 24177 (5.63%)
+Rule length    : 5
+Quality        : -0.859067
+Class distribution:
+    unpopular: 977
+    popular: 385
+Probabilities  : [0.717008797653959, 0.2829912023460411]
+
+Rule 28:
+--------------------------------------------------------------------------------
+IF duration_cat==long AND language_cat!=Hindi AND genre_cat!=Comedy AND secondary_director_cat!=other AND country_cat!=Turkey THEN popularity=popular 
+
+Coverage       : 1090 / 22815 (4.78%)
+Rule length    : 5
+Quality        : -0.937701
+Class distribution:
+    unpopular: 386
+    popular: 704
+Probabilities  : [0.3543956043956044, 0.6456043956043956]
+
+Rule 29:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND language_cat==English AND production_company_cat==other AND country_cat!=Norway AND director_cat!=Alfred E. Green THEN popularity=unpopular 
+
+Coverage       : 1001 / 21725 (4.61%)
+Rule length    : 5
+Quality        : -0.865748
+Class distribution:
+    unpopular: 713
+    popular: 288
+Probabilities  : [0.711864406779661, 0.288135593220339]
+
+Rule 30:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND genre_count_cat==3+ AND duration_cat==medium AND actor_1_popular_10y_3_cat==1 AND production_company_cat!=Millennium Films THEN popularity=popular 
+
+Coverage       : 1001 / 20724 (4.83%)
+Rule length    : 5
+Quality        : -0.932858
+Class distribution:
+    unpopular: 349
+    popular: 652
+Probabilities  : [0.3489531405782652, 0.6510468594217348]
+
+Rule 31:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND language_cat==English AND actor_3_cat==other AND director_cat==other THEN popularity=unpopular 
+
+Coverage       : 1036 / 19723 (5.25%)
+Rule length    : 5
+Quality        : -0.925519
+Class distribution:
+    unpopular: 683
+    popular: 353
+Probabilities  : [0.6589595375722543, 0.34104046242774566]
+
+Rule 32:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==1 AND genre_cat==Drama AND duration_cat!=short AND country_cat!=Australia AND top_actor_count_cat!=1 THEN popularity=popular 
+
+Coverage       : 1089 / 18687 (5.83%)
+Rule length    : 5
+Quality        : -0.956853
+Class distribution:
+    unpopular: 412
+    popular: 677
+Probabilities  : [0.3785517873510541, 0.6214482126489459]
+
+Rule 33:
+--------------------------------------------------------------------------------
+IF production_company_cat!=other AND production_company_cat!=unknown AND production_company_cat!=Millennium Films AND production_company_cat!=Warner Bros. AND country_cat!=Germany THEN popularity=popular 
+
+Coverage       : 1133 / 17598 (6.44%)
+Rule length    : 5
+Quality        : -0.934422
+Class distribution:
+    unpopular: 397
+    popular: 736
+Probabilities  : [0.35066079295154184, 0.6493392070484582]
+
+Rule 34:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND popular_actor_10y_3_count_cat==0 AND actor_count_cat==7+ AND director_cat==other AND language_cat==English THEN popularity=unpopular 
+
+Coverage       : 1139 / 16465 (6.92%)
+Rule length    : 5
+Quality        : -0.927102
+Class distribution:
+    unpopular: 749
+    popular: 390
+Probabilities  : [0.6573181419807187, 0.3426818580192813]
+
+Rule 35:
+--------------------------------------------------------------------------------
+IF genre_cat==Action AND actor_1_popular_10y_3_cat==0 AND country_cat!=Japan AND country_cat!=Romania AND country_cat!=Czechoslovakia THEN popularity=unpopular 
+
+Coverage       : 1000 / 15326 (6.52%)
+Rule length    : 5
+Quality        : -0.942683
+Class distribution:
+    unpopular: 640
+    popular: 360
+Probabilities  : [0.6397205588822356, 0.3602794411177645]
+
+Rule 36:
+--------------------------------------------------------------------------------
+IF genre_count_cat==3+ AND language_cat!=English AND duration_cat==medium AND genre_cat!=Adventure AND language_cat!=Spanish THEN popularity=popular 
+
+Coverage       : 1110 / 14326 (7.75%)
+Rule length    : 5
+Quality        : -0.917392
+Class distribution:
+    unpopular: 369
+    popular: 741
+Probabilities  : [0.3327338129496403, 0.6672661870503597]
+
+Rule 37:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat==Comedy AND duration_cat==medium AND actor_1_popular_10y_3_cat==0 AND country_cat!=Poland THEN popularity=unpopular 
+
+Coverage       : 1010 / 13216 (7.64%)
+Rule length    : 5
+Quality        : -0.951655
+Class distribution:
+    unpopular: 635
+    popular: 375
+Probabilities  : [0.6284584980237155, 0.3715415019762846]
+
+Rule 38:
+--------------------------------------------------------------------------------
+IF genre_count_cat==2 AND language_cat!=English AND popular_actor_10y_3_count_cat==0 AND country_cat!=Brazil AND genre_cat!=Adventure THEN popularity=popular 
+
+Coverage       : 1292 / 12206 (10.58%)
+Rule length    : 5
+Quality        : -0.965357
+Class distribution:
+    unpopular: 505
+    popular: 787
+Probabilities  : [0.3910355486862442, 0.6089644513137558]
+
+Rule 39:
+--------------------------------------------------------------------------------
+IF popular_actor_10y_3_count_cat==3+ AND genre_count_cat==2 AND country_cat!=France AND genre_cat!=Adventure AND country_cat!=Germany THEN popularity=popular 
+
+Coverage       : 1009 / 10914 (9.25%)
+Rule length    : 5
+Quality        : -0.971182
+Class distribution:
+    unpopular: 404
+    popular: 605
+Probabilities  : [0.40059347181008903, 0.599406528189911]
+
+Rule 40:
+--------------------------------------------------------------------------------
+IF country_cat==USA AND actor_1_popular_10y_3_cat==0 AND genre_cat!=Animation AND writer_cat==other AND director_cat!=Norman Taurog THEN popularity=unpopular 
+
+Coverage       : 1009 / 9905 (10.19%)
+Rule length    : 5
+Quality        : -0.973995
+Class distribution:
+    unpopular: 600
+    popular: 409
+Probabilities  : [0.5944609297725024, 0.4055390702274975]
+
+Rule 41:
+--------------------------------------------------------------------------------
+IF genre_count_cat==3+ AND language_cat!=English AND language_cat!=Hindi AND genre_cat!=Action AND country_cat!=Spain THEN popularity=popular 
+
+Coverage       : 1018 / 8896 (11.44%)
+Rule length    : 5
+Quality        : -0.973642
+Class distribution:
+    unpopular: 412
+    popular: 606
+Probabilities  : [0.40490196078431373, 0.5950980392156863]
+
+Rule 42:
+--------------------------------------------------------------------------------
+IF duration_cat==short AND genre_cat!=Drama AND actor_1_popular_10y_3_cat==0 AND genre_cat!=Animation AND country_cat!=Soviet Union THEN popularity=unpopular 
+
+Coverage       : 1008 / 7878 (12.80%)
+Rule length    : 5
+Quality        : -0.967853
+Class distribution:
+    unpopular: 610
+    popular: 398
+Probabilities  : [0.6049504950495049, 0.39504950495049507]
+
+Rule 43:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==0 AND genre_count_cat==1 AND genre_cat!=Thriller AND language_cat!=Turkish AND language_cat!=Hindi THEN popularity=popular 
+
+Coverage       : 1069 / 6870 (15.56%)
+Rule length    : 5
+Quality        : -0.966640
+Class distribution:
+    unpopular: 420
+    popular: 649
+Probabilities  : [0.3930905695611578, 0.6069094304388422]
+
+Rule 44:
+--------------------------------------------------------------------------------
+IF genre_count_cat==1 AND genre_cat!=Drama AND language_cat!=Italian AND country_cat!=USA AND country_cat!=Germany THEN popularity=unpopular 
+
+Coverage       : 1008 / 5801 (17.38%)
+Rule length    : 5
+Quality        : -0.972552
+Class distribution:
+    unpopular: 602
+    popular: 406
+Probabilities  : [0.597029702970297, 0.402970297029703]
+
+Rule 45:
+--------------------------------------------------------------------------------
+IF genre_cat==Comedy AND popular_actor_10y_3_count_cat!=2 AND country_cat!=Germany AND country_cat!=Brazil AND country_cat!=France THEN popularity=popular 
+
+Coverage       : 1031 / 4793 (21.51%)
+Rule length    : 5
+Quality        : -0.979593
+Class distribution:
+    unpopular: 429
+    popular: 602
+Probabilities  : [0.41626331074540174, 0.5837366892545982]
+
+Rule 46:
+--------------------------------------------------------------------------------
+IF actor_1_popular_10y_3_cat==0 AND actor_2_popular_10y_3_cat==0 AND country_cat!=USA AND language_cat!=unknown THEN popularity=unpopular 
+
+Coverage       : 1000 / 3762 (26.58%)
+Rule length    : 4
+Quality        : -0.988880
+Class distribution:
+    unpopular: 562
+    popular: 438
+Probabilities  : [0.56187624750499, 0.43812375249500995]
+
+Rule 47:
+--------------------------------------------------------------------------------
+IF genre_cat!=Drama AND genre_cat!=Comedy AND genre_cat!=Animation AND actor_count_cat==7+ AND genre_cat!=Biography THEN popularity=unpopular 
+
+Coverage       : 1001 / 2762 (36.24%)
+Rule length    : 5
+Quality        : -0.990123
+Class distribution:
+    unpopular: 559
+    popular: 442
+Probabilities  : [0.5583250249252243, 0.44167497507477566]
+
+Rule 48:
+--------------------------------------------------------------------------------
+IF country_cat!=USA AND country_cat!=Italy AND secondary_director_cat==none AND director_cat!=Jesús Franco AND country_cat!=Denmark THEN popularity=popular 
+
+Coverage       : 1002 / 1761 (56.90%)
+Rule length    : 5
+Quality        : -0.987824
+Class distribution:
+    unpopular: 436
+    popular: 566
+Probabilities  : [0.4352589641434263, 0.5647410358565738]
+
+Rule 49:
+--------------------------------------------------------------------------------
+IF TRUE THEN popularity=popular 
+
+Coverage       : 52677 / 52677 (100.00%)
+Rule length    : 0
+Quality        : -0.991765
+Class distribution:
+    unpopular: 23527
+    popular: 29150
+Probabilities  : [0.44662958674234515, 0.5533704132576549]
+

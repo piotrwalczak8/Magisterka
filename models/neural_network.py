@@ -25,7 +25,7 @@ def build_neural_network_model(categorical_cols, numerical_cols):
         early_stopping=True,
         alpha=0.0005,
         random_state=42,
-        verbose=True,
+        verbose=False,
         learning_rate_init=0.002
     )
 
